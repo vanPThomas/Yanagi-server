@@ -1,3 +1,7 @@
+#pragma once
+
+#include <string>
+
 //CPU struct
 struct cpuCore {
     int logical_id = -1;
