@@ -21,7 +21,8 @@ struct ramInfo {
 class InfoRetriever
 {
     public:
-        std::string retrieveCPUInfo();
+        std::vector<cpuCore> retrieveCPUInfo();
+        ramInfo retrieveRAMInfo();
     private:
         
 }
