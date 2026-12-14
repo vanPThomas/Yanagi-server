@@ -1,6 +1,12 @@
 #pragma once
 
 #include <string>
+#include <filesystem>
+#include <fstream>
+#include <iostream>
+#include <system_error>
+
+namespace fs = std::filesystem;
 
 //CPU struct
 struct cpuCore {
