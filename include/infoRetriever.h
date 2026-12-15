@@ -50,6 +50,12 @@ class InfoRetriever
         std::vector<cpuCore> retrieveCPUInfo();
         ramInfo retrieveRAMInfo();
         std::vector<gpuInfo> retrieveGPUInfo();
+
+        //helper functions
+        static std::string readSysFile(const fs::path& path)
+        static std::int64_t readSysNumber(const fs::path& path)
+
+
     private:
         
 }

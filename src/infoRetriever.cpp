@@ -190,7 +190,7 @@ std::vector<gpuInfo> InfoRetriever::retrieveGPUInfo()
 }
 
 // Read a single line from a system file
-static std::string readSysFile(const fs::path& path)
+static std::string InfoRetriever::readSysFile(const fs::path& path)
 {
     std::ifstream in(path);
     std::string value;
@@ -202,7 +202,7 @@ static std::string readSysFile(const fs::path& path)
 }
 
 // Read a numerical value from a system file
-static std::int64_t readSysNumber(const fs::path& path)
+static std::int64_t InfoRetriever::readSysNumber(const fs::path& path)
 {
     std::ifstream in(path);
     std::int64_t value;
