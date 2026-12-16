@@ -18,6 +18,7 @@ add_executable(yanagi-server
     src/main.cpp
     src/server.cpp
     src/infoRetriever.cpp
+    src/helpers.cpp
 )
 
 # Include directories for our code + ImGui

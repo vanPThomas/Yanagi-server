@@ -1,14 +1,10 @@
 #pragma once
 
 #include <string>
-#include <filesystem>
-#include <fstream>
-#include <iostream>
-#include <system_error>
+#include <vector>
+#include <cstdint>
 
-namespace fs = std::filesystem;
-
-//CPU struct
+// CPU struct
 struct cpuCore {
     int logical_id = -1;
     std::string model_name;
@@ -16,12 +12,12 @@ struct cpuCore {
     std::string cache_size;
 };
 
-//RAM struct
+// RAM struct
 struct ramInfo {
-    long mem_total_kb = 0;
-    long mem_available_kb = 0;
-    long swap_total_kb = 0;
-    long swap_free_kb = 0;
+    std::int64_t mem_total_kb = 0;
+    std::int64_t mem_available_kb = 0;
+    std::int64_t swap_total_kb = 0;
+    std::int64_t swap_free_kb = 0;
 };
 
 // GPU struct
@@ -46,16 +42,8 @@ struct gpuInfo {
 
 class InfoRetriever
 {
-    public:
-        std::vector<cpuCore> retrieveCPUInfo();
-        ramInfo retrieveRAMInfo();
-        std::vector<gpuInfo> retrieveGPUInfo();
-
-        //helper functions
-        static std::string readSysFile(const fs::path& path)
-        static std::int64_t readSysNumber(const fs::path& path)
-
-
-    private:
-        
-}
+public:
+    std::vector<cpuCore> retrieveCPUInfo();
+    ramInfo retrieveRAMInfo();
+    std::vector<gpuInfo> retrieveGPUInfo();
+};
