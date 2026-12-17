@@ -58,32 +58,40 @@ std::vector<cpuCore> InfoRetriever::retrieveCPUInfo()
     return cores;
 }
 
-
-// retrieve RAM info
+// Retrieve RAM info
 ramInfo InfoRetriever::retrieveRAMInfo()
 {
     ramInfo ram;
     std::ifstream in("/proc/meminfo");
-    if (!in) {
+
+    if (!in)
+    {
         std::cerr << "Can't locate RAM info\n";
         return ram;
     }
 
     std::string line;
-    while (std::getline(in, line)) {
+
+    while (std::getline(in, line))
+    {
         auto pos = line.find(':');
+
         if (pos == std::string::npos)
             continue;
 
-        std::string key   = helpers::trim(line.substr(0, pos));
+        std::string key = helpers::trim(line.substr(0, pos));
         std::string value = helpers::trim(line.substr(pos + 1));
-        long kb = std::stol(value);
 
-        if (key == "MemTotal")         ram.mem_total_kb = kb;
-        else if (key == "MemAvailable") ram.mem_available_kb = kb;
-        else if (key == "SwapTotal")   ram.swap_total_kb = kb;
-        else if (key == "SwapFree")    ram.swap_free_kb = kb;
+        if (key == "MemTotal")
+            ram.mem_total_kb = std::stoll(value);
+        else if (key == "MemAvailable")
+            ram.mem_available_kb = std::stoll(value);
+        else if (key == "SwapTotal")
+            ram.swap_total_kb = std::stoll(value);
+        else if (key == "SwapFree")
+            ram.swap_free_kb = std::stoll(value);
     }
+
     return ram;
 }
 

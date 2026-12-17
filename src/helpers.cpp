@@ -1,5 +1,4 @@
 #include "helpers.h"
-
 #include <fstream>
 
 namespace helpers
