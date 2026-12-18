@@ -95,6 +95,7 @@ ramInfo InfoRetriever::retrieveRAMInfo()
     return ram;
 }
 
+// Retrieve GPU info
 std::vector<gpuInfo> InfoRetriever::retrieveGPUInfo()
 {
     std::vector<gpuInfo> gpus;
