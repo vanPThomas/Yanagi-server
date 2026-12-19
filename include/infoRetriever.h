@@ -3,17 +3,28 @@
 #include <string>
 #include <vector>
 #include <cstdint>
+#include <array>
+#include <map>
 
 // CPU struct
-struct cpuCore {
+struct cpuCore
+{
     int logical_id = -1;
     std::string model_name;
     std::string cpu_MHz;
     std::string cache_size;
 };
 
+// CPU utilisation struct
+struct cpuUsage
+{
+    int logical_id = -1;
+    double utilisation_percent = -1.0;
+};
+
 // RAM struct
-struct ramInfo {
+struct ramInfo
+{
     std::int64_t mem_total_kb = 0;
     std::int64_t mem_available_kb = 0;
     std::int64_t swap_total_kb = 0;
@@ -21,7 +32,8 @@ struct ramInfo {
 };
 
 // GPU struct
-struct gpuInfo {
+struct gpuInfo
+{
     std::string pci_address;
     std::string vendor_id;
     std::string device_id;
@@ -44,6 +56,7 @@ class InfoRetriever
 {
 public:
     std::vector<cpuCore> retrieveCPUInfo();
+    std::vector<cpuUsage> retrieveCPUUsage();
     ramInfo retrieveRAMInfo();
     std::vector<gpuInfo> retrieveGPUInfo();
 };
