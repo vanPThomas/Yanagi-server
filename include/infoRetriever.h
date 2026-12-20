@@ -5,6 +5,8 @@
 #include <cstdint>
 #include <array>
 #include <map>
+#include <sstream>
+#include <cstddef>
 
 // CPU struct
 struct cpuCore
@@ -56,7 +58,13 @@ class InfoRetriever
 {
 public:
     std::vector<cpuCore> retrieveCPUInfo();
-    std::vector<cpuUsage> retrieveCPUUsage();
     ramInfo retrieveRAMInfo();
     std::vector<gpuInfo> retrieveGPUInfo();
+
+    std::vector<cpuUsage> retrieveCPUUsage();
+
+private:
+    using CpuTimes = std::array<std::uint64_t, 8>;
+
+    std::map<int, CpuTimes> previousCpuTimes;
 };
