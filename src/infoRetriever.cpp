@@ -206,3 +206,100 @@ std::vector<gpuInfo> InfoRetriever::retrieveGPUInfo()
 
     return gpus;
 }
+
+// Retrieve overall and per-core CPU utilisation
+std::vector<cpuUsage> InfoRetriever::retrieveCPUUsage()
+{
+    std::vector<cpuUsage> usage;
+    std::map<int, CpuTimes> currentCpuTimes;
+
+    std::ifstream in("/proc/stat");
+
+    if (!in)
+    {
+        std::cerr << "Can't locate CPU statistics\n";
+        return usage;
+    }
+
+    std::string line;
+
+    while (std::getline(in, line))
+    {
+        std::istringstream stream(line);
+        std::string label;
+
+        stream >> label;
+
+        // Only process CPU statistics
+        if (label.compare(0, 3, "cpu") != 0)
+            break;
+
+        int logicalId = -1;
+
+        if (label != "cpu")
+            logicalId = std::stoi(label.substr(3));
+
+        CpuTimes times{};
+
+        // Read the four mandatory counters
+        if (!(stream >> times[0] >> times[1]
+                     >> times[2] >> times[3]))
+            continue;
+
+        // Read additional counters where available
+        for (std::size_t i = 4; i < times.size(); ++i)
+        {
+            if (!(stream >> times[i]))
+                break;
+        }
+
+        cpuUsage sample;
+        sample.logical_id = logicalId;
+
+        // Locate the previous measurement
+        auto previous = previousCpuTimes.find(logicalId);
+
+        if (previous != previousCpuTimes.end())
+        {
+            std::uint64_t totalDelta = 0;
+            std::uint64_t idleDelta = 0;
+
+            bool valid = true;
+
+            for (std::size_t i = 0; i < times.size(); ++i)
+            {
+                // Prevent unsigned integer underflow
+                if (times[i] < previous->second[i])
+                {
+                    valid = false;
+                    break;
+                }
+
+                std::uint64_t delta =
+                    times[i] - previous->second[i];
+
+                totalDelta += delta;
+
+                // Treat idle and I/O wait as non-busy
+                if (i == 3 || i == 4)
+                    idleDelta += delta;
+            }
+
+            if (valid && totalDelta > 0)
+            {
+                sample.utilisation_percent =
+                    100.0 *
+                    static_cast<double>(totalDelta - idleDelta) /
+                    static_cast<double>(totalDelta);
+            }
+        }
+
+        currentCpuTimes[logicalId] = times;
+        usage.push_back(sample);
+    }
+
+    // Store measurements for the next retrieval
+    previousCpuTimes = std::move(currentCpuTimes);
+
+    return usage;
+}
