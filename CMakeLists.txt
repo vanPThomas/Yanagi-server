@@ -1,19 +1,13 @@
 cmake_minimum_required(VERSION 3.16)
+
 project(Yanagi-server VERSION 0.0.0 LANGUAGES CXX)
 
+# ---- C++ standard --------------------------------------------
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
 
-# ---- version -------------------------------------------------
-set(PROJECT_VERSION_MAJOR 0)
-set(PROJECT_VERSION_MINOR 0)
-set(PROJECT_VERSION_PATCH 0)
-set(PROJECT_VERSION "${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}.${PROJECT_VERSION_PATCH}")
-
-add_compile_definitions(PROJECT_VERSION="${PROJECT_VERSION}")
-# -------------------------------------------------------------
-
-# Yanagi-server
+# ---- Executable ----------------------------------------------
 add_executable(yanagi-server
     src/main.cpp
     src/server.cpp
@@ -21,15 +15,33 @@ add_executable(yanagi-server
     src/helpers.cpp
 )
 
-# Include directories for our code + ImGui
-target_include_directories(Yanagi-server PRIVATE
+# ---- Version -------------------------------------------------
+target_compile_definitions(yanagi-server PRIVATE
+    PROJECT_VERSION="${PROJECT_VERSION}"
+)
+
+# ---- Include directories -------------------------------------
+target_include_directories(yanagi-server PRIVATE
     include
 )
 
-# Linux defaults (dl, pthread)
-target_link_libraries(Yanagi-server dl pthread)
+# ---- Linux libraries -----------------------------------------
+set(THREADS_PREFER_PTHREAD_FLAG ON)
+find_package(Threads REQUIRED)
 
-# Output to bin/
-set_target_properties(Yanagi-server PROPERTIES
-    RUNTIME_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/bin
+target_link_libraries(yanagi-server PRIVATE
+    Threads::Threads
+    ${CMAKE_DL_LIBS}
+)
+
+# ---- Compiler warnings ---------------------------------------
+target_compile_options(yanagi-server PRIVATE
+    -Wall
+    -Wextra
+    -Wpedantic
+)
+
+# ---- Output directory ----------------------------------------
+set_target_properties(yanagi-server PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/bin"
 )
