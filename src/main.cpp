@@ -19,6 +19,7 @@
 #include <iostream>
 #include <thread>
 #include <chrono>
+#include <iomanip>
 
 int main()
 {
@@ -26,6 +27,7 @@ int main()
 
     // Establish the initial measurement
     retriever.retrieveCPUUsage();
+    std::cout << std::fixed << std::setprecision(2);
 
     while (true)
     {
