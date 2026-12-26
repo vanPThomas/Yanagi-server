@@ -63,7 +63,6 @@ int main()
 
     // CPU utilisation
     std::cout << "\n=== CPU UTILISATION ===\n";
-
     auto usage = retriever.retrieveCPUUsage();
 
     for (const auto& cpu : usage)
