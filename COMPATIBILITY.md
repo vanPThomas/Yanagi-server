@@ -10,8 +10,9 @@ These are **compatibility and functionality tests, not performance benchmarks**.
 | --- | --- | --- | --- | --- | --- | --- |
 | Sekhmet | 2020 | Intel Core i5-10210U | x86-64 | Arch Linux | PASS (core retrieval) | 2026-12-24 |
 | Milady Olivetti | 1994 | Intel 486 DX/2 | i486 | SHORK 486 Linux | PASS (core retrieval) | 2026-12-24 |
+| Nadja | Core 2 era (exact year not recorded) | Intel Core 2 Duo T5450 | x86-64 | Ubuntu Server (headless) | PASS (core retrieval) | 2026-12-28 |
 
-Both systems ran the same C++20 retriever source and one-shot test harness. Milady required a separate cross-compiled executable, but no source-level compatibility modifications.
+Sekhmet and Milady ran the same C++20 retriever source and one-shot test harness. Milady required a separate cross-compiled executable, but no source-level compatibility modifications. Nadja successfully ran the existing x86-64 executable on a freshly installed Ubuntu Server system without any additional dependency installation reported.
 
 The exact Git commit and executable hashes were not captured during these runs; record these for future tests where available.
 
@@ -45,24 +46,24 @@ For the standalone i486 build, substitute `./yanagi-486` for `./bin/yanagi-serve
 
 ## Retriever compatibility matrix
 
-| Functionality | Sekhmet | Milady Olivetti |
-| --- | --- | --- |
-| CPU identification | PASS | PASS |
-| Logical CPU enumeration | PASS (8) | PASS (1) |
-| CPU frequency | PASS | N/A (not reported) |
-| CPU cache information | PASS | N/A (not reported) |
-| Overall CPU utilisation | PASS | PASS |
-| Per-logical-CPU utilisation | PASS | PASS |
-| RAM total and available | PASS | PASS |
-| Swap total and free | PASS | PASS |
-| GPU retriever execution | PASS | PASS |
-| PCI GPU identification | PASS (Intel) | N/A (no PCI display controller found) |
-| GPU driver identification | PASS (`i915`) | N/A |
-| GPU model name | N/A (not implemented) | N/A |
-| GPU clock frequency | N/A (not implemented) | N/A |
-| GPU utilisation, VRAM, temperature, fan and power | N/A (not returned) | N/A |
-| Network/server operation | NOT TESTED | NOT TESTED |
-| Application resource overhead | NOT TESTED | NOT TESTED |
+| Functionality | Sekhmet | Milady Olivetti | Nadja |
+| --- | --- | --- | --- |
+| CPU identification | PASS | PASS | PASS |
+| Logical CPU enumeration | PASS (8) | PASS (1) | PASS (2) |
+| CPU frequency | PASS | N/A (not reported) | PASS |
+| CPU cache information | PASS | N/A (not reported) | PASS |
+| Overall CPU utilisation | PASS | PASS | PASS |
+| Per-logical-CPU utilisation | PASS | PASS | PASS |
+| RAM total and available | PASS | PASS | PASS |
+| Swap total and free | PASS | PASS | PASS |
+| GPU retriever execution | PASS | PASS | PASS |
+| PCI GPU identification | PASS (Intel) | N/A (no PCI display controller found) | PASS (NVIDIA, `10de:0426`) |
+| GPU driver identification | PASS (`i915`) | N/A | N/A (not reported) |
+| GPU model name | N/A (not implemented) | N/A | N/A (not returned) |
+| GPU clock frequency | N/A (not implemented) | N/A | N/A (not returned) |
+| GPU utilisation, VRAM, temperature, fan and power | N/A (not returned) | N/A | N/A (not returned) |
+| Network/server operation | NOT TESTED | NOT TESTED | NOT TESTED |
+| Application resource overhead | NOT TESTED | NOT TESTED | NOT TESTED |
 
 ## Test 001 — Sekhmet
 
@@ -205,6 +206,76 @@ No PCI display controllers found.
 
 This establishes a functional reference on hardware from 1994, separated from the modern reference system by approximately 26 years of hardware development.
 
+## Test 003 — Nadja
+
+**Date:** 2026-12-28  
+**Machine:** Sony VAIO VGN-NR21S (exact production year not recorded)  
+**CPU:** Intel Core 2 Duo T5450 (1.66 GHz nominal, 2 physical cores, 2 logical CPUs)  
+**RAM:** Approximately 2 GB installed; 2,013,768 KiB OS-reported total  
+**GPU:** NVIDIA GeForce 8400M GT (G86M; identified separately by PCI ID `10de:0426`, not by Yanagi's model-name field)  
+**OS:** Fresh Ubuntu Server installation, headless (release and kernel version not recorded)  
+**Architecture:** x86-64 (confirmed by `uname -m`)  
+**Build / transfer:** Existing x86-64 `yanagi-server` executable run via SSH; no compiler, Git or extra dependency installation was reported. Exact build flags, Git revision and executable hash were not recorded.  
+**Source changes required:** None reported.
+
+The owner reports that Nadja's graphical output is degraded but readable, so she runs without a graphical desktop. The test deliberately used a freshly installed system without a dedicated development environment. The cause of the missing GPU driver and sensor readings was not independently established.
+
+### Raw test output
+
+```text
+=== CPU INFORMATION ===
+
+CPU 0
+Model: Intel(R) Core(TM)2 Duo CPU     T5450  @ 1.66GHz
+Frequency (MHz): 997.670
+Cache: 2048 KB
+
+CPU 1
+Model: Intel(R) Core(TM)2 Duo CPU     T5450  @ 1.66GHz
+Frequency (MHz): 997.653
+Cache: 2048 KB
+
+=== CPU UTILISATION ===
+Total CPU: 1.01%
+CPU 0: 2.00%
+CPU 1: 0.00%
+
+=== RAM INFORMATION ===
+RAM total: 2013768 KiB
+RAM available: 1679412 KiB
+Swap total: 2097148 KiB
+Swap free: 2097148 KiB
+
+=== GPU INFORMATION ===
+
+PCI address: 0000:01:00.0
+Vendor ID: 0x10de
+Device ID: 0x0426
+Vendor: NVIDIA
+Model: N/A
+Driver: N/A
+Utilisation: N/A
+Clock: N/A
+VRAM total: N/A
+VRAM used: N/A
+Temperature: N/A
+Fan speed: N/A
+Power: N/A
+```
+
+### Outcome
+
+**PASS — all four retrievers executed and returned core information or graceful unavailable results.**
+
+- Both logical CPUs were enumerated, with model, frequency, cache and utilisation information returned. The reported 2048 KB cache is shared and must not be added across the cores.
+- RAM and swap retrieval worked; approximately 1.60 GiB was available and no swap was in use during the snapshot.
+- The NVIDIA PCI display controller was identified by address, vendor and device ID. Model name, driver and all detailed GPU telemetry remained unavailable, without interrupting the remaining output.
+- The PCI device identity was independently looked up as GeForce 8400M GT; see the [Debian PCI device database](https://wiki.debian.org/DeviceDatabase/PCI).
+- The one-shot executable ran successfully on a different Linux distribution and an older dual-core x86-64 CPU. SSH was used to execute the local test, not to test Yanagi's own networking.
+- The installed Ubuntu release, kernel, binary linkage, sustained workload behaviour and application overhead remain unverified.
+
+Nadja adds a headless, discrete NVIDIA GPU and dual-core x86-64 compatibility reference to the existing modern Sekhmet and i486 Milady results.
+
 ## Adding future tests
 
 Append a numbered section for each additional machine or test run and update the summary table and compatibility matrix as appropriate. Retain historical results when the retriever implementation changes; record the version or commit so comparisons remain meaningful.
@@ -238,4 +309,4 @@ Unavailable fields and known limitations:
 Unexpected issues:
 ```
 
-Potential future test coverage: legacy i686 systems, single-core systems, headless Linux installations, AMD and NVIDIA GPUs, and ARM hardware. Network operation and performance measurements should be documented separately once those tests are implemented.
+Potential future test coverage: legacy i686 systems, additional single-core systems, AMD GPUs, NVIDIA driver and detailed telemetry validation, and ARM hardware. Network operation and performance measurements should be documented separately once those tests are implemented.
