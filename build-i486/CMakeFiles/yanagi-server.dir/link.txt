@@ -1,0 +1,1 @@
+/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/i486-linux-musl-g++ -march=i486 -mtune=i486 -Os -DNDEBUG -static "CMakeFiles/yanagi-server.dir/src/main.cpp.o" "CMakeFiles/yanagi-server.dir/src/server.cpp.o" "CMakeFiles/yanagi-server.dir/src/infoRetriever.cpp.o" "CMakeFiles/yanagi-server.dir/src/helpers.cpp.o" -o bin/yanagi-server  -ldl

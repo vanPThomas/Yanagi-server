@@ -1,0 +1,985 @@
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeDetermineSystem.cmake:12 (find_program)"
+      - "CMakeLists.txt:3 (project)"
+    mode: "program"
+    variable: "CMAKE_UNAME"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "uname"
+    candidate_directories:
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+    searched_directories:
+      - "/usr/local/bin/uname"
+    found: "/usr/bin/uname"
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/local/sbin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeDetermineSystem.cmake:215 (message)"
+      - "CMakeLists.txt:3 (project)"
+    message: |
+      The target system is: Linux -  - i486
+      The host system is: Linux - 7.3.10-arch1-1 - x86_64
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeUnixFindMake.cmake:5 (find_program)"
+      - "CMakeLists.txt:3 (project)"
+    mode: "program"
+    variable: "CMAKE_MAKE_PROGRAM"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "gmake"
+      - "make"
+      - "smake"
+    candidate_directories:
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+    searched_directories:
+      - "/usr/local/bin/gmake"
+      - "/usr/bin/gmake"
+      - "/bin/gmake"
+      - "/usr/local/sbin/gmake"
+      - "/usr/bin/site_perl/gmake"
+      - "/usr/bin/vendor_perl/gmake"
+      - "/usr/bin/core_perl/gmake"
+      - "/usr/local/bin/make"
+    found: "/usr/bin/make"
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/local/sbin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerId.cmake:541 (find_file)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerId.cmake:583 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:3 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCXXCompilerId.cpp.in"
+    candidate_directories:
+      - "/usr/share/cmake/Modules/"
+    found: "/usr/share/cmake/Modules/CMakeCXXCompilerId.cpp.in"
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/local/sbin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:3 (project)"
+    message: |
+      Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" succeeded.
+      Compiler: /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/i486-linux-musl-g++ 
+      Build flags: -march=i486;-mtune=i486
+      Id flags:  
+      
+      The output was:
+      0
+      
+      
+      Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "a.out"
+      
+      The CXX compiler identification is GNU, found in:
+        /home/thomas/Development/Yanagi-server/build-i486/CMakeFiles/4.5.2/CompilerIdCXX/a.out
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeFindBinUtils.cmake:249 (find_program)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:207 (include)"
+      - "CMakeLists.txt:3 (project)"
+    mode: "program"
+    variable: "CMAKE_AR"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "i486-linux-musl-ar"
+      - "ar"
+    candidate_directories:
+      - "/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+    found: "/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/i486-linux-musl-ar"
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/local/sbin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeFindBinUtils.cmake:249 (find_program)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:207 (include)"
+      - "CMakeLists.txt:3 (project)"
+    mode: "program"
+    variable: "CMAKE_RANLIB"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "i486-linux-musl-ranlib"
+      - "ranlib"
+    candidate_directories:
+      - "/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+    found: "/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/i486-linux-musl-ranlib"
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/local/sbin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeFindBinUtils.cmake:249 (find_program)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:207 (include)"
+      - "CMakeLists.txt:3 (project)"
+    mode: "program"
+    variable: "CMAKE_STRIP"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "i486-linux-musl-strip"
+      - "strip"
+    candidate_directories:
+      - "/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+    found: "/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/i486-linux-musl-strip"
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/local/sbin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeFindBinUtils.cmake:249 (find_program)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:207 (include)"
+      - "CMakeLists.txt:3 (project)"
+    mode: "program"
+    variable: "CMAKE_LINKER"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "i486-linux-musl-ld"
+      - "ld"
+    candidate_directories:
+      - "/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+    found: "/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/i486-linux-musl-ld"
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/local/sbin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeFindBinUtils.cmake:249 (find_program)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:207 (include)"
+      - "CMakeLists.txt:3 (project)"
+    mode: "program"
+    variable: "CMAKE_NM"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "i486-linux-musl-nm"
+      - "nm"
+    candidate_directories:
+      - "/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+    found: "/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/i486-linux-musl-nm"
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/local/sbin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeFindBinUtils.cmake:249 (find_program)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:207 (include)"
+      - "CMakeLists.txt:3 (project)"
+    mode: "program"
+    variable: "CMAKE_OBJDUMP"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "i486-linux-musl-objdump"
+      - "objdump"
+    candidate_directories:
+      - "/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+    found: "/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/i486-linux-musl-objdump"
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/local/sbin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeFindBinUtils.cmake:249 (find_program)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:207 (include)"
+      - "CMakeLists.txt:3 (project)"
+    mode: "program"
+    variable: "CMAKE_OBJCOPY"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "i486-linux-musl-objcopy"
+      - "objcopy"
+    candidate_directories:
+      - "/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+    found: "/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/i486-linux-musl-objcopy"
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/local/sbin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeFindBinUtils.cmake:249 (find_program)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:207 (include)"
+      - "CMakeLists.txt:3 (project)"
+    mode: "program"
+    variable: "CMAKE_READELF"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "i486-linux-musl-readelf"
+      - "readelf"
+    candidate_directories:
+      - "/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+    found: "/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/i486-linux-musl-readelf"
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/local/sbin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeFindBinUtils.cmake:249 (find_program)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:207 (include)"
+      - "CMakeLists.txt:3 (project)"
+    mode: "program"
+    variable: "CMAKE_DLLTOOL"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "i486-linux-musl-dlltool"
+      - "dlltool"
+    candidate_directories:
+      - "/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+    searched_directories:
+      - "/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/i486-linux-musl-dlltool"
+      - "/usr/local/bin/i486-linux-musl-dlltool"
+      - "/usr/bin/i486-linux-musl-dlltool"
+      - "/bin/i486-linux-musl-dlltool"
+      - "/usr/local/sbin/i486-linux-musl-dlltool"
+      - "/usr/bin/site_perl/i486-linux-musl-dlltool"
+      - "/usr/bin/vendor_perl/i486-linux-musl-dlltool"
+      - "/usr/bin/core_perl/i486-linux-musl-dlltool"
+      - "/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/dlltool"
+      - "/usr/local/bin/dlltool"
+      - "/usr/bin/dlltool"
+      - "/bin/dlltool"
+      - "/usr/local/sbin/dlltool"
+      - "/usr/bin/site_perl/dlltool"
+      - "/usr/bin/vendor_perl/dlltool"
+      - "/usr/bin/core_perl/dlltool"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/local/sbin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeFindBinUtils.cmake:249 (find_program)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:207 (include)"
+      - "CMakeLists.txt:3 (project)"
+    mode: "program"
+    variable: "CMAKE_ADDR2LINE"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "i486-linux-musl-addr2line"
+      - "addr2line"
+    candidate_directories:
+      - "/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+    found: "/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/i486-linux-musl-addr2line"
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/local/sbin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeFindBinUtils.cmake:249 (find_program)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:207 (include)"
+      - "CMakeLists.txt:3 (project)"
+    mode: "program"
+    variable: "CMAKE_TAPI"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "i486-linux-musl-tapi"
+      - "tapi"
+    candidate_directories:
+      - "/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+    searched_directories:
+      - "/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/i486-linux-musl-tapi"
+      - "/usr/local/bin/i486-linux-musl-tapi"
+      - "/usr/bin/i486-linux-musl-tapi"
+      - "/bin/i486-linux-musl-tapi"
+      - "/usr/local/sbin/i486-linux-musl-tapi"
+      - "/usr/bin/site_perl/i486-linux-musl-tapi"
+      - "/usr/bin/vendor_perl/i486-linux-musl-tapi"
+      - "/usr/bin/core_perl/i486-linux-musl-tapi"
+      - "/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/tapi"
+      - "/usr/local/bin/tapi"
+      - "/usr/bin/tapi"
+      - "/bin/tapi"
+      - "/usr/local/sbin/tapi"
+      - "/usr/bin/site_perl/tapi"
+      - "/usr/bin/vendor_perl/tapi"
+      - "/usr/bin/core_perl/tapi"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/local/sbin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/Compiler/GNU-FindBinUtils.cmake:18 (find_program)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:208 (include)"
+      - "CMakeLists.txt:3 (project)"
+    mode: "program"
+    variable: "CMAKE_CXX_COMPILER_AR"
+    description: "A wrapper around 'ar' adding the appropriate '--plugin' option for the GCC compiler"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "i486-linux-musl-gcc-ar-11.2"
+      - "i486-linux-musl-gcc-ar-11"
+      - "i486-linux-musl-gcc-ar11"
+      - "i486-linux-musl-gcc-ar"
+    candidate_directories:
+      - "/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+    searched_directories:
+      - "/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/i486-linux-musl-gcc-ar-11.2"
+      - "/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/i486-linux-musl-gcc-ar-11"
+      - "/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/i486-linux-musl-gcc-ar11"
+    found: "/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/i486-linux-musl-gcc-ar"
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/local/sbin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/Compiler/GNU-FindBinUtils.cmake:33 (find_program)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:208 (include)"
+      - "CMakeLists.txt:3 (project)"
+    mode: "program"
+    variable: "CMAKE_CXX_COMPILER_RANLIB"
+    description: "A wrapper around 'ranlib' adding the appropriate '--plugin' option for the GCC compiler"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "i486-linux-musl-gcc-ranlib-11.2"
+      - "i486-linux-musl-gcc-ranlib-11"
+      - "i486-linux-musl-gcc-ranlib11"
+      - "i486-linux-musl-gcc-ranlib"
+    candidate_directories:
+      - "/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+    searched_directories:
+      - "/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/i486-linux-musl-gcc-ranlib-11.2"
+      - "/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/i486-linux-musl-gcc-ranlib-11"
+      - "/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/i486-linux-musl-gcc-ranlib11"
+    found: "/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/i486-linux-musl-gcc-ranlib"
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/local/sbin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerABI.cmake:123 (try_compile)"
+      - "/usr/share/cmake/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:3 (project)"
+    checks:
+      - "Detecting CXX compiler ABI info"
+    directories:
+      source: "/home/thomas/Development/Yanagi-server/build-i486/CMakeFiles/CMakeScratch/TryCompile-ZJ1arT"
+      binary: "/home/thomas/Development/Yanagi-server/build-i486/CMakeFiles/CMakeScratch/TryCompile-ZJ1arT"
+    cmakeVariables:
+      CMAKE_CXX_FLAGS: "-march=i486 -mtune=i486"
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_CXX_SCAN_FOR_MODULES: "OFF"
+      CMAKE_CXX_STDLIB_MODULES_JSON: ""
+      CMAKE_EXE_LINKER_FLAGS: "-static"
+    buildResult:
+      variable: "CMAKE_CXX_ABI_COMPILED"
+      cached: false
+      stdout: |
+        Change Dir: '/home/thomas/Development/Yanagi-server/build-i486/CMakeFiles/CMakeScratch/TryCompile-ZJ1arT'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_ebb39/fast
+        /usr/bin/make  -f CMakeFiles/cmTC_ebb39.dir/build.make CMakeFiles/cmTC_ebb39.dir/build
+        make[1]: Entering directory '/home/thomas/Development/Yanagi-server/build-i486/CMakeFiles/CMakeScratch/TryCompile-ZJ1arT'
+        Building CXX object CMakeFiles/cmTC_ebb39.dir/CMakeCXXCompilerABI.cpp.o
+        /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/i486-linux-musl-g++   -march=i486 -mtune=i486    -v -o CMakeFiles/cmTC_ebb39.dir/CMakeCXXCompilerABI.cpp.o -c /usr/share/cmake/Modules/CMakeCXXCompilerABI.cpp
+        Using built-in specs.
+        COLLECT_GCC=/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/i486-linux-musl-g++
+        Target: i486-linux-musl
+        Configured with: ../src_gcc/configure --enable-languages=c,c++,fortran CC='gcc -static --static' CXX='g++ -static --static' FC='gfortran -static --static' CFLAGS='-g0 -O2 -fno-align-functions -fno-align-jumps -fno-align-loops -fno-align-labels -Wno-error' CXXFLAGS='-g0 -O2 -fno-align-functions -fno-align-jumps -fno-align-loops -fno-align-labels -Wno-error' FFLAGS='-g0 -O2 -fno-align-functions -fno-align-jumps -fno-align-loops -fno-align-labels -Wno-error' LDFLAGS='-s -static --static' --enable-default-pie --enable-static-pie --disable-cet --disable-bootstrap --disable-assembly --disable-werror --target=i486-linux-musl --prefix= --libdir=/lib --disable-multilib --with-sysroot=/i486-linux-musl --enable-tls --disable-libmudflap --disable-libsanitizer --disable-gnu-indirect-function --disable-libmpx --enable-initfini-array --enable-libstdcxx-time=rt --enable-deterministic-archives --enable-libstdcxx-time --enable-libquadmath --enable-libquadmath-support --disable-decimal-float --with-build-sysroot=/tmp/m1132/build/local/i486-linux-musl/obj_sysroot AR_FOR_TARGET=/tmp/m1132/build/local/i486-linux-musl/obj_binutils/binutils/ar AS_FOR_TARGET=/tmp/m1132/build/local/i486-linux-musl/obj_binutils/gas/as-new LD_FOR_TARGET=/tmp/m1132/build/local/i486-linux-musl/obj_binutils/ld/ld-new NM_FOR_TARGET=/tmp/m1132/build/local/i486-linux-musl/obj_binutils/binutils/nm-new OBJCOPY_FOR_TARGET=/tmp/m1132/build/local/i486-linux-musl/obj_binutils/binutils/objcopy OBJDUMP_FOR_TARGET=/tmp/m1132/build/local/i486-linux-musl/obj_binutils/binutils/objdump RANLIB_FOR_TARGET=/tmp/m1132/build/local/i486-linux-musl/obj_binutils/binutils/ranlib READELF_FOR_TARGET=/tmp/m1132/build/local/i486-linux-musl/obj_binutils/binutils/readelf STRIP_FOR_TARGET=/tmp/m1132/build/local/i486-linux-musl/obj_binutils/binutils/strip-new --build=x86_64-pc-linux-muslx32 --host=x86_64-pc-linux-muslx32
+        Thread model: posix
+        Supported LTO compression algorithms: zlib
+        gcc version 11.2.1 20211120 (GCC) 
+        COLLECT_GCC_OPTIONS='-march=i486' '-mtune=i486' '-v' '-o' 'CMakeFiles/cmTC_ebb39.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-dumpdir' 'CMakeFiles/cmTC_ebb39.dir/'
+         /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../libexec/gcc/i486-linux-musl/11.2.1/cc1plus -quiet -v -iprefix /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/ -isysroot /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../i486-linux-musl -D_GNU_SOURCE /usr/share/cmake/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_ebb39.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -march=i486 -mtune=i486 -version -o /tmp/ccchkFEE.s
+        GNU C++17 (GCC) version 11.2.1 20211120 (i486-linux-musl)
+        	compiled by GNU C version 11.2.0, GMP version 6.2.1, MPFR version 4.1.0, MPC version 1.2.1, isl version none
+        GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
+        ignoring duplicate directory "/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/../../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/include/c++/11.2.1"
+        ignoring duplicate directory "/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/../../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/include/c++/11.2.1/i486-linux-musl"
+        ignoring duplicate directory "/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/../../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/include/c++/11.2.1/backward"
+        ignoring nonexistent directory "/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../i486-linux-musl/usr/local/include"
+        ignoring duplicate directory "/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/../../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/include"
+        ignoring duplicate directory "/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/../../lib/gcc/i486-linux-musl/11.2.1/include"
+        #include "..." search starts here:
+        #include <...> search starts here:
+         /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/include/c++/11.2.1
+         /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/include/c++/11.2.1/i486-linux-musl
+         /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/include/c++/11.2.1/backward
+         /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/include
+         /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/include
+         /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../i486-linux-musl/usr/include
+        End of search list.
+        GNU C++17 (GCC) version 11.2.1 20211120 (i486-linux-musl)
+        	compiled by GNU C version 11.2.0, GMP version 6.2.1, MPFR version 4.1.0, MPC version 1.2.1, isl version none
+        GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
+        Compiler executable checksum: 491cdd68fdc75b948bd693abe9c24fcf
+        COLLECT_GCC_OPTIONS='-march=i486' '-mtune=i486' '-v' '-o' 'CMakeFiles/cmTC_ebb39.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-dumpdir' 'CMakeFiles/cmTC_ebb39.dir/'
+         /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/bin/as -v --32 -o CMakeFiles/cmTC_ebb39.dir/CMakeCXXCompilerABI.cpp.o /tmp/ccchkFEE.s
+        GNU assembler version 2.37 (i486-linux-musl) using BFD version (GNU Binutils) 2.37
+        COMPILER_PATH=/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../libexec/gcc/i486-linux-musl/11.2.1/:/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../libexec/gcc/:/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/bin/
+        LIBRARY_PATH=/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/:/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/:/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/lib/:/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../i486-linux-musl/lib/:/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../i486-linux-musl/usr/lib/
+        COLLECT_GCC_OPTIONS='-march=i486' '-mtune=i486' '-v' '-o' 'CMakeFiles/cmTC_ebb39.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-dumpdir' 'CMakeFiles/cmTC_ebb39.dir/CMakeCXXCompilerABI.cpp.'
+        Linking CXX executable cmTC_ebb39
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_ebb39.dir/link.txt --verbose=1
+        Using built-in specs.
+        COLLECT_GCC=/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/i486-linux-musl-g++
+        COLLECT_LTO_WRAPPER=/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../libexec/gcc/i486-linux-musl/11.2.1/lto-wrapper
+        Target: i486-linux-musl
+        Configured with: ../src_gcc/configure --enable-languages=c,c++,fortran CC='gcc -static --static' CXX='g++ -static --static' FC='gfortran -static --static' CFLAGS='-g0 -O2 -fno-align-functions -fno-align-jumps -fno-align-loops -fno-align-labels -Wno-error' CXXFLAGS='-g0 -O2 -fno-align-functions -fno-align-jumps -fno-align-loops -fno-align-labels -Wno-error' FFLAGS='-g0 -O2 -fno-align-functions -fno-align-jumps -fno-align-loops -fno-align-labels -Wno-error' LDFLAGS='-s -static --static' --enable-default-pie --enable-static-pie --disable-cet --disable-bootstrap --disable-assembly --disable-werror --target=i486-linux-musl --prefix= --libdir=/lib --disable-multilib --with-sysroot=/i486-linux-musl --enable-tls --disable-libmudflap --disable-libsanitizer --disable-gnu-indirect-function --disable-libmpx --enable-initfini-array --enable-libstdcxx-time=rt --enable-deterministic-archives --enable-libstdcxx-time --enable-libquadmath --enable-libquadmath-support --disable-decimal-float --with-build-sysroot=/tmp/m1132/build/local/i486-linux-musl/obj_sysroot AR_FOR_TARGET=/tmp/m1132/build/local/i486-linux-musl/obj_binutils/binutils/ar AS_FOR_TARGET=/tmp/m1132/build/local/i486-linux-musl/obj_binutils/gas/as-new LD_FOR_TARGET=/tmp/m1132/build/local/i486-linux-musl/obj_binutils/ld/ld-new NM_FOR_TARGET=/tmp/m1132/build/local/i486-linux-musl/obj_binutils/binutils/nm-new OBJCOPY_FOR_TARGET=/tmp/m1132/build/local/i486-linux-musl/obj_binutils/binutils/objcopy OBJDUMP_FOR_TARGET=/tmp/m1132/build/local/i486-linux-musl/obj_binutils/binutils/objdump RANLIB_FOR_TARGET=/tmp/m1132/build/local/i486-linux-musl/obj_binutils/binutils/ranlib READELF_FOR_TARGET=/tmp/m1132/build/local/i486-linux-musl/obj_binutils/binutils/readelf STRIP_FOR_TARGET=/tmp/m1132/build/local/i486-linux-musl/obj_binutils/binutils/strip-new --build=x86_64-pc-linux-muslx32 --host=x86_64-pc-linux-muslx32
+        Thread model: posix
+        Supported LTO compression algorithms: zlib
+        gcc version 11.2.1 20211120 (GCC) 
+        COMPILER_PATH=/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../libexec/gcc/i486-linux-musl/11.2.1/:/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../libexec/gcc/:/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/bin/
+        LIBRARY_PATH=/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/:/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/:/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/lib/:/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../i486-linux-musl/lib/:/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../i486-linux-musl/usr/lib/
+        COLLECT_GCC_OPTIONS='-march=i486' '-mtune=i486' '-static' '-v' '-o' 'cmTC_ebb39' '-dumpdir' 'cmTC_ebb39.'
+         /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../libexec/gcc/i486-linux-musl/11.2.1/collect2 --sysroot=/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../i486-linux-musl --eh-frame-hdr -m elf_i386 -static -pie --no-dynamic-linker -z text -Bsymbolic -o cmTC_ebb39 /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/lib/rcrt1.o /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/lib/crti.o /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/crtbeginS.o -L/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1 -L/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc -L/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/lib -L/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../i486-linux-musl/lib -L/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../i486-linux-musl/usr/lib -v CMakeFiles/cmTC_ebb39.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm --start-group -lgcc -lgcc_eh -lc --end-group /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/crtendS.o /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/lib/crtn.o
+        collect2 version 11.2.1 20211120
+        /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/bin/ld --sysroot=/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../i486-linux-musl --eh-frame-hdr -m elf_i386 -static -pie --no-dynamic-linker -z text -Bsymbolic -o cmTC_ebb39 /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/lib/rcrt1.o /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/lib/crti.o /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/crtbeginS.o -L/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1 -L/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc -L/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/lib -L/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../i486-linux-musl/lib -L/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../i486-linux-musl/usr/lib -v CMakeFiles/cmTC_ebb39.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm --start-group -lgcc -lgcc_eh -lc --end-group /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/crtendS.o /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/lib/crtn.o
+        GNU ld (GNU Binutils) 2.37
+        COLLECT_GCC_OPTIONS='-march=i486' '-mtune=i486' '-static' '-v' '-o' 'cmTC_ebb39' '-dumpdir' 'cmTC_ebb39.'
+        /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/i486-linux-musl-g++ -march=i486 -mtune=i486  -static -v -Wl,-v CMakeFiles/cmTC_ebb39.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_ebb39
+        make[1]: Leaving directory '/home/thomas/Development/Yanagi-server/build-i486/CMakeFiles/CMakeScratch/TryCompile-ZJ1arT'
+        
+      exitCode: 0
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerABI.cmake:255 (message)"
+      - "/usr/share/cmake/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:3 (project)"
+    message: |
+      Parsed CXX implicit include dir info: rv=done
+        found start of include info
+        found start of implicit include info
+          add: [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/include/c++/11.2.1]
+          add: [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/include/c++/11.2.1/i486-linux-musl]
+          add: [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/include/c++/11.2.1/backward]
+          add: [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/include]
+          add: [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/include]
+          add: [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../i486-linux-musl/usr/include]
+        end of search list found
+        collapse include dir [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/include/c++/11.2.1] ==> [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/i486-linux-musl/include/c++/11.2.1]
+        collapse include dir [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/include/c++/11.2.1/i486-linux-musl] ==> [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/i486-linux-musl/include/c++/11.2.1/i486-linux-musl]
+        collapse include dir [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/include/c++/11.2.1/backward] ==> [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/i486-linux-musl/include/c++/11.2.1/backward]
+        collapse include dir [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/include] ==> [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/i486-linux-musl/include]
+        collapse include dir [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/include] ==> [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/lib/gcc/i486-linux-musl/11.2.1/include]
+        collapse include dir [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../i486-linux-musl/usr/include] ==> [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/i486-linux-musl/usr/include]
+        implicit include dirs: [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/i486-linux-musl/include/c++/11.2.1;/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/i486-linux-musl/include/c++/11.2.1/i486-linux-musl;/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/i486-linux-musl/include/c++/11.2.1/backward;/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/i486-linux-musl/include;/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/lib/gcc/i486-linux-musl/11.2.1/include;/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/i486-linux-musl/usr/include]
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerABI.cmake:291 (message)"
+      - "/usr/share/cmake/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:3 (project)"
+    message: |
+      Parsed CXX implicit link information:
+        link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|wild|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
+        linker tool regex: [^[ 	]*(->|"|[0-9]+>[ 	-]*Build:[ 	0-9]+ ms[ 	]*)?[ 	]*(([^"]*[/\\])?(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|wild))("|,| |$)]
+        ignore line: [Change Dir: '/home/thomas/Development/Yanagi-server/build-i486/CMakeFiles/CMakeScratch/TryCompile-ZJ1arT']
+        ignore line: []
+        ignore line: [Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_ebb39/fast]
+        ignore line: [/usr/bin/make  -f CMakeFiles/cmTC_ebb39.dir/build.make CMakeFiles/cmTC_ebb39.dir/build]
+        ignore line: [make[1]: Entering directory '/home/thomas/Development/Yanagi-server/build-i486/CMakeFiles/CMakeScratch/TryCompile-ZJ1arT']
+        ignore line: [Building CXX object CMakeFiles/cmTC_ebb39.dir/CMakeCXXCompilerABI.cpp.o]
+        ignore line: [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/i486-linux-musl-g++   -march=i486 -mtune=i486    -v -o CMakeFiles/cmTC_ebb39.dir/CMakeCXXCompilerABI.cpp.o -c /usr/share/cmake/Modules/CMakeCXXCompilerABI.cpp]
+        ignore line: [Using built-in specs.]
+        ignore line: [COLLECT_GCC=/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/i486-linux-musl-g++]
+        ignore line: [Target: i486-linux-musl]
+        ignore line: [Configured with: ../src_gcc/configure --enable-languages=c,c++,fortran CC='gcc -static --static' CXX='g++ -static --static' FC='gfortran -static --static' CFLAGS='-g0 -O2 -fno-align-functions -fno-align-jumps -fno-align-loops -fno-align-labels -Wno-error' CXXFLAGS='-g0 -O2 -fno-align-functions -fno-align-jumps -fno-align-loops -fno-align-labels -Wno-error' FFLAGS='-g0 -O2 -fno-align-functions -fno-align-jumps -fno-align-loops -fno-align-labels -Wno-error' LDFLAGS='-s -static --static' --enable-default-pie --enable-static-pie --disable-cet --disable-bootstrap --disable-assembly --disable-werror --target=i486-linux-musl --prefix= --libdir=/lib --disable-multilib --with-sysroot=/i486-linux-musl --enable-tls --disable-libmudflap --disable-libsanitizer --disable-gnu-indirect-function --disable-libmpx --enable-initfini-array --enable-libstdcxx-time=rt --enable-deterministic-archives --enable-libstdcxx-time --enable-libquadmath --enable-libquadmath-support --disable-decimal-float --with-build-sysroot=/tmp/m1132/build/local/i486-linux-musl/obj_sysroot AR_FOR_TARGET=/tmp/m1132/build/local/i486-linux-musl/obj_binutils/binutils/ar AS_FOR_TARGET=/tmp/m1132/build/local/i486-linux-musl/obj_binutils/gas/as-new LD_FOR_TARGET=/tmp/m1132/build/local/i486-linux-musl/obj_binutils/ld/ld-new NM_FOR_TARGET=/tmp/m1132/build/local/i486-linux-musl/obj_binutils/binutils/nm-new OBJCOPY_FOR_TARGET=/tmp/m1132/build/local/i486-linux-musl/obj_binutils/binutils/objcopy OBJDUMP_FOR_TARGET=/tmp/m1132/build/local/i486-linux-musl/obj_binutils/binutils/objdump RANLIB_FOR_TARGET=/tmp/m1132/build/local/i486-linux-musl/obj_binutils/binutils/ranlib READELF_FOR_TARGET=/tmp/m1132/build/local/i486-linux-musl/obj_binutils/binutils/readelf STRIP_FOR_TARGET=/tmp/m1132/build/local/i486-linux-musl/obj_binutils/binutils/strip-new --build=x86_64-pc-linux-muslx32 --host=x86_64-pc-linux-muslx32]
+        ignore line: [Thread model: posix]
+        ignore line: [Supported LTO compression algorithms: zlib]
+        ignore line: [gcc version 11.2.1 20211120 (GCC) ]
+        ignore line: [COLLECT_GCC_OPTIONS='-march=i486' '-mtune=i486' '-v' '-o' 'CMakeFiles/cmTC_ebb39.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-dumpdir' 'CMakeFiles/cmTC_ebb39.dir/']
+        ignore line: [ /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../libexec/gcc/i486-linux-musl/11.2.1/cc1plus -quiet -v -iprefix /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/ -isysroot /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../i486-linux-musl -D_GNU_SOURCE /usr/share/cmake/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_ebb39.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -march=i486 -mtune=i486 -version -o /tmp/ccchkFEE.s]
+        ignore line: [GNU C++17 (GCC) version 11.2.1 20211120 (i486-linux-musl)]
+        ignore line: [	compiled by GNU C version 11.2.0  GMP version 6.2.1  MPFR version 4.1.0  MPC version 1.2.1  isl version none]
+        ignore line: [GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072]
+        ignore line: [ignoring duplicate directory "/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/../../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/include/c++/11.2.1"]
+        ignore line: [ignoring duplicate directory "/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/../../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/include/c++/11.2.1/i486-linux-musl"]
+        ignore line: [ignoring duplicate directory "/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/../../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/include/c++/11.2.1/backward"]
+        ignore line: [ignoring nonexistent directory "/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../i486-linux-musl/usr/local/include"]
+        ignore line: [ignoring duplicate directory "/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/../../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/include"]
+        ignore line: [ignoring duplicate directory "/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/../../lib/gcc/i486-linux-musl/11.2.1/include"]
+        ignore line: [#include "..." search starts here:]
+        ignore line: [#include <...> search starts here:]
+        ignore line: [ /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/include/c++/11.2.1]
+        ignore line: [ /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/include/c++/11.2.1/i486-linux-musl]
+        ignore line: [ /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/include/c++/11.2.1/backward]
+        ignore line: [ /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/include]
+        ignore line: [ /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/include]
+        ignore line: [ /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../i486-linux-musl/usr/include]
+        ignore line: [End of search list.]
+        ignore line: [GNU C++17 (GCC) version 11.2.1 20211120 (i486-linux-musl)]
+        ignore line: [	compiled by GNU C version 11.2.0  GMP version 6.2.1  MPFR version 4.1.0  MPC version 1.2.1  isl version none]
+        ignore line: [GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072]
+        ignore line: [Compiler executable checksum: 491cdd68fdc75b948bd693abe9c24fcf]
+        ignore line: [COLLECT_GCC_OPTIONS='-march=i486' '-mtune=i486' '-v' '-o' 'CMakeFiles/cmTC_ebb39.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-dumpdir' 'CMakeFiles/cmTC_ebb39.dir/']
+        ignore line: [ /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/bin/as -v --32 -o CMakeFiles/cmTC_ebb39.dir/CMakeCXXCompilerABI.cpp.o /tmp/ccchkFEE.s]
+        ignore line: [GNU assembler version 2.37 (i486-linux-musl) using BFD version (GNU Binutils) 2.37]
+        ignore line: [COMPILER_PATH=/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../libexec/gcc/i486-linux-musl/11.2.1/:/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../libexec/gcc/:/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/bin/]
+        ignore line: [LIBRARY_PATH=/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/:/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/:/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/lib/:/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../i486-linux-musl/lib/:/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../i486-linux-musl/usr/lib/]
+        ignore line: [COLLECT_GCC_OPTIONS='-march=i486' '-mtune=i486' '-v' '-o' 'CMakeFiles/cmTC_ebb39.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-dumpdir' 'CMakeFiles/cmTC_ebb39.dir/CMakeCXXCompilerABI.cpp.']
+        ignore line: [Linking CXX executable cmTC_ebb39]
+        ignore line: [/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_ebb39.dir/link.txt --verbose=1]
+        ignore line: [Using built-in specs.]
+        ignore line: [COLLECT_GCC=/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/i486-linux-musl-g++]
+        ignore line: [COLLECT_LTO_WRAPPER=/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../libexec/gcc/i486-linux-musl/11.2.1/lto-wrapper]
+        ignore line: [Target: i486-linux-musl]
+        ignore line: [Configured with: ../src_gcc/configure --enable-languages=c,c++,fortran CC='gcc -static --static' CXX='g++ -static --static' FC='gfortran -static --static' CFLAGS='-g0 -O2 -fno-align-functions -fno-align-jumps -fno-align-loops -fno-align-labels -Wno-error' CXXFLAGS='-g0 -O2 -fno-align-functions -fno-align-jumps -fno-align-loops -fno-align-labels -Wno-error' FFLAGS='-g0 -O2 -fno-align-functions -fno-align-jumps -fno-align-loops -fno-align-labels -Wno-error' LDFLAGS='-s -static --static' --enable-default-pie --enable-static-pie --disable-cet --disable-bootstrap --disable-assembly --disable-werror --target=i486-linux-musl --prefix= --libdir=/lib --disable-multilib --with-sysroot=/i486-linux-musl --enable-tls --disable-libmudflap --disable-libsanitizer --disable-gnu-indirect-function --disable-libmpx --enable-initfini-array --enable-libstdcxx-time=rt --enable-deterministic-archives --enable-libstdcxx-time --enable-libquadmath --enable-libquadmath-support --disable-decimal-float --with-build-sysroot=/tmp/m1132/build/local/i486-linux-musl/obj_sysroot AR_FOR_TARGET=/tmp/m1132/build/local/i486-linux-musl/obj_binutils/binutils/ar AS_FOR_TARGET=/tmp/m1132/build/local/i486-linux-musl/obj_binutils/gas/as-new LD_FOR_TARGET=/tmp/m1132/build/local/i486-linux-musl/obj_binutils/ld/ld-new NM_FOR_TARGET=/tmp/m1132/build/local/i486-linux-musl/obj_binutils/binutils/nm-new OBJCOPY_FOR_TARGET=/tmp/m1132/build/local/i486-linux-musl/obj_binutils/binutils/objcopy OBJDUMP_FOR_TARGET=/tmp/m1132/build/local/i486-linux-musl/obj_binutils/binutils/objdump RANLIB_FOR_TARGET=/tmp/m1132/build/local/i486-linux-musl/obj_binutils/binutils/ranlib READELF_FOR_TARGET=/tmp/m1132/build/local/i486-linux-musl/obj_binutils/binutils/readelf STRIP_FOR_TARGET=/tmp/m1132/build/local/i486-linux-musl/obj_binutils/binutils/strip-new --build=x86_64-pc-linux-muslx32 --host=x86_64-pc-linux-muslx32]
+        ignore line: [Thread model: posix]
+        ignore line: [Supported LTO compression algorithms: zlib]
+        ignore line: [gcc version 11.2.1 20211120 (GCC) ]
+        ignore line: [COMPILER_PATH=/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../libexec/gcc/i486-linux-musl/11.2.1/:/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../libexec/gcc/:/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/bin/]
+        ignore line: [LIBRARY_PATH=/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/:/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/:/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/lib/:/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../i486-linux-musl/lib/:/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../i486-linux-musl/usr/lib/]
+        ignore line: [COLLECT_GCC_OPTIONS='-march=i486' '-mtune=i486' '-static' '-v' '-o' 'cmTC_ebb39' '-dumpdir' 'cmTC_ebb39.']
+        link line: [ /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../libexec/gcc/i486-linux-musl/11.2.1/collect2 --sysroot=/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../i486-linux-musl --eh-frame-hdr -m elf_i386 -static -pie --no-dynamic-linker -z text -Bsymbolic -o cmTC_ebb39 /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/lib/rcrt1.o /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/lib/crti.o /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/crtbeginS.o -L/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1 -L/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc -L/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/lib -L/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../i486-linux-musl/lib -L/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../i486-linux-musl/usr/lib -v CMakeFiles/cmTC_ebb39.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm --start-group -lgcc -lgcc_eh -lc --end-group /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/crtendS.o /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/lib/crtn.o]
+          arg [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../libexec/gcc/i486-linux-musl/11.2.1/collect2] ==> ignore
+          arg [--sysroot=/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../i486-linux-musl] ==> ignore
+          arg [--eh-frame-hdr] ==> ignore
+          arg [-m] ==> ignore
+          arg [elf_i386] ==> ignore
+          arg [-static] ==> ignore
+          arg [-pie] ==> ignore
+          arg [--no-dynamic-linker] ==> ignore
+          arg [-ztext] ==> ignore
+          arg [-Bsymbolic] ==> ignore
+          arg [-o] ==> ignore, skip following value
+          arg [cmTC_ebb39] ==> skip value of -o
+          arg [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/lib/rcrt1.o] ==> obj [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/lib/rcrt1.o]
+          arg [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/lib/crti.o] ==> obj [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/lib/crti.o]
+          arg [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/crtbeginS.o] ==> obj [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/crtbeginS.o]
+          arg [-L/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1] ==> dir [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1]
+          arg [-L/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc] ==> dir [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc]
+          arg [-L/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/lib] ==> dir [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/lib]
+          arg [-L/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../i486-linux-musl/lib] ==> dir [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../i486-linux-musl/lib]
+          arg [-L/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../i486-linux-musl/usr/lib] ==> dir [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../i486-linux-musl/usr/lib]
+          arg [-v] ==> ignore
+          arg [CMakeFiles/cmTC_ebb39.dir/CMakeCXXCompilerABI.cpp.o] ==> ignore
+          arg [-lstdc++] ==> lib [stdc++]
+          arg [-lm] ==> lib [m]
+          arg [--start-group] ==> ignore
+          arg [-lgcc] ==> lib [gcc]
+          arg [-lgcc_eh] ==> lib [gcc_eh]
+          arg [-lc] ==> lib [c]
+          arg [--end-group] ==> ignore
+          arg [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/crtendS.o] ==> obj [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/crtendS.o]
+          arg [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/lib/crtn.o] ==> obj [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/lib/crtn.o]
+        ignore line: [collect2 version 11.2.1 20211120]
+        link line: [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/bin/ld --sysroot=/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../i486-linux-musl --eh-frame-hdr -m elf_i386 -static -pie --no-dynamic-linker -z text -Bsymbolic -o cmTC_ebb39 /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/lib/rcrt1.o /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/lib/crti.o /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/crtbeginS.o -L/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1 -L/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc -L/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/lib -L/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../i486-linux-musl/lib -L/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../i486-linux-musl/usr/lib -v CMakeFiles/cmTC_ebb39.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm --start-group -lgcc -lgcc_eh -lc --end-group /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/crtendS.o /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/lib/crtn.o] ==> linker [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/bin/ld]
+        link line: [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/bin/ld --sysroot=/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../i486-linux-musl --eh-frame-hdr -m elf_i386 -static -pie --no-dynamic-linker -z text -Bsymbolic -o cmTC_ebb39 /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/lib/rcrt1.o /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/lib/crti.o /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/crtbeginS.o -L/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1 -L/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc -L/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/lib -L/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../i486-linux-musl/lib -L/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../i486-linux-musl/usr/lib -v CMakeFiles/cmTC_ebb39.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm --start-group -lgcc -lgcc_eh -lc --end-group /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/crtendS.o /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/lib/crtn.o] ==> linker architecture flags [-m;elf_i386]
+        ignore line: [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/bin/ld --sysroot=/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../i486-linux-musl --eh-frame-hdr -m elf_i386 -static -pie --no-dynamic-linker -z text -Bsymbolic -o cmTC_ebb39 /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/lib/rcrt1.o /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/lib/crti.o /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/crtbeginS.o -L/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1 -L/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc -L/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/lib -L/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../i486-linux-musl/lib -L/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../i486-linux-musl/usr/lib -v CMakeFiles/cmTC_ebb39.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm --start-group -lgcc -lgcc_eh -lc --end-group /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/crtendS.o /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/lib/crtn.o]
+        linker tool for 'CXX': /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/bin/ld -m;elf_i386
+        remove lib [gcc_eh]
+        collapse obj [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/lib/rcrt1.o] ==> [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/i486-linux-musl/lib/rcrt1.o]
+        collapse obj [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/lib/crti.o] ==> [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/i486-linux-musl/lib/crti.o]
+        collapse obj [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/crtbeginS.o] ==> [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/lib/gcc/i486-linux-musl/11.2.1/crtbeginS.o]
+        collapse obj [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/crtendS.o] ==> [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/lib/gcc/i486-linux-musl/11.2.1/crtendS.o]
+        collapse obj [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/lib/crtn.o] ==> [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/i486-linux-musl/lib/crtn.o]
+        collapse library dir [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1] ==> [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/lib/gcc/i486-linux-musl/11.2.1]
+        collapse library dir [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc] ==> [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/lib/gcc]
+        collapse library dir [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/lib] ==> [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/i486-linux-musl/lib]
+        collapse library dir [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../i486-linux-musl/lib] ==> [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/i486-linux-musl/lib]
+        collapse library dir [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../i486-linux-musl/usr/lib] ==> [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/i486-linux-musl/usr/lib]
+        implicit libs: [stdc++;m;gcc;c]
+        implicit objs: [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/i486-linux-musl/lib/rcrt1.o;/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/i486-linux-musl/lib/crti.o;/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/lib/gcc/i486-linux-musl/11.2.1/crtbeginS.o;/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/lib/gcc/i486-linux-musl/11.2.1/crtendS.o;/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/i486-linux-musl/lib/crtn.o]
+        implicit dirs: [/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/lib/gcc/i486-linux-musl/11.2.1;/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/lib/gcc;/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/i486-linux-musl/lib;/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/i486-linux-musl/usr/lib]
+        implicit fwks: []
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/Internal/CMakeDetermineLinkerId.cmake:41 (message)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerABI.cmake:337 (cmake_determine_linker_id)"
+      - "/usr/share/cmake/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:3 (project)"
+    message: |
+      Running the CXX compiler's linker: "/home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/../lib/gcc/i486-linux-musl/11.2.1/../../../../i486-linux-musl/bin/ld" "-v"
+      GNU ld (GNU Binutils) 2.37
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/Internal/CheckSourceCompiles.cmake:84 (try_compile)"
+      - "/usr/share/cmake/Modules/CheckCXXSourceCompiles.cmake:103 (cmake_check_source_compiles)"
+      - "/usr/share/cmake/Modules/FindThreads.cmake:162 (check_cxx_source_compiles)"
+      - "/usr/share/cmake/Modules/FindThreads.cmake:226 (_threads_check_libc)"
+      - "CMakeLists.txt:30 (find_package)"
+    checks:
+      - "Performing Test CMAKE_HAVE_LIBC_PTHREAD"
+    directories:
+      source: "/home/thomas/Development/Yanagi-server/build-i486/CMakeFiles/CMakeScratch/TryCompile-aeOJna"
+      binary: "/home/thomas/Development/Yanagi-server/build-i486/CMakeFiles/CMakeScratch/TryCompile-aeOJna"
+    cmakeVariables:
+      CMAKE_CXX_FLAGS: "-march=i486 -mtune=i486"
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_CXX_STDLIB_MODULES_JSON: ""
+      CMAKE_EXE_LINKER_FLAGS: "-static"
+    buildResult:
+      variable: "CMAKE_HAVE_LIBC_PTHREAD"
+      cached: true
+      stdout: |
+        Change Dir: '/home/thomas/Development/Yanagi-server/build-i486/CMakeFiles/CMakeScratch/TryCompile-aeOJna'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_a5f14/fast
+        /usr/bin/make  -f CMakeFiles/cmTC_a5f14.dir/build.make CMakeFiles/cmTC_a5f14.dir/build
+        make[1]: Entering directory '/home/thomas/Development/Yanagi-server/build-i486/CMakeFiles/CMakeScratch/TryCompile-aeOJna'
+        Building CXX object CMakeFiles/cmTC_a5f14.dir/src.cxx.o
+        /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/i486-linux-musl-g++ -DCMAKE_HAVE_LIBC_PTHREAD  -march=i486 -mtune=i486  -std=c++20 -o CMakeFiles/cmTC_a5f14.dir/src.cxx.o -c /home/thomas/Development/Yanagi-server/build-i486/CMakeFiles/CMakeScratch/TryCompile-aeOJna/src.cxx
+        Linking CXX executable cmTC_a5f14
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_a5f14.dir/link.txt --verbose=1
+        /home/thomas/OS/Milady-Olivetti/SHORK-486/shork-486/build/i486-linux-musl-cross/bin/i486-linux-musl-g++ -march=i486 -mtune=i486  -static  CMakeFiles/cmTC_a5f14.dir/src.cxx.o -o cmTC_a5f14
+        make[1]: Leaving directory '/home/thomas/Development/Yanagi-server/build-i486/CMakeFiles/CMakeScratch/TryCompile-aeOJna'
+        
+      exitCode: 0
+...

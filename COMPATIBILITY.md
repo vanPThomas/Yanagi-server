@@ -11,8 +11,11 @@ These are **compatibility and functionality tests, not performance benchmarks**.
 | Sekhmet | 2020 | Intel Core i5-10210U | x86-64 | Arch Linux | PASS (core retrieval) | 2026-12-24 |
 | Milady Olivetti | 1994 | Intel 486 DX/2 | i486 | SHORK 486 Linux | PASS (core retrieval) | 2026-12-24 |
 | Nadja | Core 2 era (exact year not recorded) | Intel Core 2 Duo T5450 | x86-64 | Ubuntu Server (headless) | PASS (core retrieval) | 2026-12-28 |
+| THE Pentium 75 | Mid-1990s (family PC acquired in 1998) | Intel Pentium-S 75 MHz | i586 hardware / i486 compiler target | SHORK 486 Linux | PASS (core retrieval) | 2026-12-29 |
 
 Sekhmet and Milady ran the same C++20 retriever source and one-shot test harness. Milady required a separate cross-compiled executable, but no source-level compatibility modifications. Nadja successfully ran the existing x86-64 executable on a freshly installed Ubuntu Server system without any additional dependency installation reported.
+
+THE Pentium 75 was tested with the i486 cross-compilation workflow on Sekhmet and the resulting executable was run locally on the physical Pentium via SSH. No retriever source modification was reported; the build procedure proposed a configurable CMake output directory to retain the native executable.
 
 The exact Git commit and executable hashes were not captured during these runs; record these for future tests where available.
 
@@ -35,7 +38,7 @@ Run the harness and retain its output:
 ./bin/yanagi-server 2>&1 | tee yanagi-report.txt
 ```
 
-For the standalone i486 build, substitute `./yanagi-486` for `./bin/yanagi-server`.
+For the standalone i486 build on Milady, substitute `./yanagi-486` for `./bin/yanagi-server`. On THE Pentium 75, the transferred executable is run as `~/yanagi-server`.
 
 ### Result definitions
 
@@ -46,24 +49,24 @@ For the standalone i486 build, substitute `./yanagi-486` for `./bin/yanagi-serve
 
 ## Retriever compatibility matrix
 
-| Functionality | Sekhmet | Milady Olivetti | Nadja |
-| --- | --- | --- | --- |
-| CPU identification | PASS | PASS | PASS |
-| Logical CPU enumeration | PASS (8) | PASS (1) | PASS (2) |
-| CPU frequency | PASS | N/A (not reported) | PASS |
-| CPU cache information | PASS | N/A (not reported) | PASS |
-| Overall CPU utilisation | PASS | PASS | PASS |
-| Per-logical-CPU utilisation | PASS | PASS | PASS |
-| RAM total and available | PASS | PASS | PASS |
-| Swap total and free | PASS | PASS | PASS |
-| GPU retriever execution | PASS | PASS | PASS |
-| PCI GPU identification | PASS (Intel) | N/A (no PCI display controller found) | PASS (NVIDIA, `10de:0426`) |
-| GPU driver identification | PASS (`i915`) | N/A | N/A (not reported) |
-| GPU model name | N/A (not implemented) | N/A | N/A (not returned) |
-| GPU clock frequency | N/A (not implemented) | N/A | N/A (not returned) |
-| GPU utilisation, VRAM, temperature, fan and power | N/A (not returned) | N/A | N/A (not returned) |
-| Network/server operation | NOT TESTED | NOT TESTED | NOT TESTED |
-| Application resource overhead | NOT TESTED | NOT TESTED | NOT TESTED |
+| Functionality | Sekhmet | Milady Olivetti | Nadja | THE Pentium 75 |
+| --- | --- | --- | --- | --- |
+| CPU identification | PASS | PASS | PASS | PASS |
+| Logical CPU enumeration | PASS (8) | PASS (1) | PASS (2) | PASS (1) |
+| CPU frequency | PASS | N/A (not reported) | PASS | PASS |
+| CPU cache information | PASS | N/A (not reported) | PASS | N/A (not reported) |
+| Overall CPU utilisation | PASS | PASS | PASS | PASS |
+| Per-logical-CPU utilisation | PASS | PASS | PASS | PASS |
+| RAM total and available | PASS | PASS | PASS | PASS |
+| Swap total and free | PASS | PASS | PASS | PASS |
+| GPU retriever execution | PASS | PASS | PASS | PASS |
+| PCI GPU identification | PASS (Intel) | N/A (no PCI display controller found) | PASS (NVIDIA, `10de:0426`) | PASS (Matrox PCI ID `102b:0519`; vendor name Unknown) |
+| GPU driver identification | PASS (`i915`) | N/A | N/A (not reported) | N/A (not reported) |
+| GPU model name | N/A (not implemented) | N/A | N/A (not returned) | N/A (not returned) |
+| GPU clock frequency | N/A (not implemented) | N/A | N/A (not returned) | N/A (not returned) |
+| GPU utilisation, VRAM, temperature, fan and power | N/A (not returned) | N/A | N/A (not returned) | N/A (not returned) |
+| Network/server operation | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED |
+| Application resource overhead | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED |
 
 ## Test 001 — Sekhmet
 
@@ -276,6 +279,68 @@ Power: N/A
 
 Nadja adds a headless, discrete NVIDIA GPU and dual-core x86-64 compatibility reference to the existing modern Sekhmet and i486 Milady results.
 
+## Test 004 — THE Pentium 75
+
+**Date:** 2026-12-29  
+**Machine:** Original family PC acquired in 1998; mid-1990s Socket 7 platform (exact assembly year not established)  
+**CPU:** Intel Pentium-S 75 MHz (P54C, 1 physical core / 1 logical CPU; i586)  
+**RAM:** 32 MiB installed; 27,780 KiB Linux-visible  
+**GPU:** Matrox MGA 2064W Millennium (PCI ID `102b:0519`, independently identified in the fleet hardware baseline; Yanagi reports vendor Unknown)  
+**OS:** SHORK 486 Linux, custom kernel 7.3.10-shork-p75 (documented fleet baseline)  
+**Architecture / compiler target:** Physical i586 CPU, i486 cross-compilation target  
+**Build / transfer:** Cross-compilation on Sekhmet using i486-linux-musl G++ 11.2.1 (20211120), then transfer and local execution over SSH; proposed CMake configuration uses C++20, MinSizeRel, `-march=i486 -mtune=i486` and static linking. The compiler version and successful execution were recorded, but the complete final build log, ELF inspection, executable size and hash were not supplied.  
+**Source changes required:** No retriever source changes reported. A configurable CMake executable output directory was proposed to keep the native and cross-compiled builds separate.
+
+### Raw test output
+
+```text
+=== CPU INFORMATION ===
+
+CPU 0
+Model: Pentium 75 - 200
+Frequency (MHz): 74.539
+Cache: N/A
+
+=== CPU UTILISATION ===
+Total CPU: 1.94%
+CPU 0: 1.94%
+
+=== RAM INFORMATION ===
+RAM total: 27780 KiB
+RAM available: 24352 KiB
+Swap total: 32764 KiB
+Swap free: 32764 KiB
+
+=== GPU INFORMATION ===
+
+PCI address: 0000:00:0f.0
+Vendor ID: 0x102b
+Device ID: 0x0519
+Vendor: Unknown
+Model: N/A
+Driver: N/A
+Utilisation: N/A
+Clock: N/A
+VRAM total: N/A
+VRAM used: N/A
+Temperature: N/A
+Fan speed: N/A
+Power: N/A
+```
+
+### Outcome
+
+**PASS — all four retrievers executed successfully on a physical first-generation Pentium with 32 MiB RAM, returning core information or graceful unavailable results.**
+
+- CPU identification, single-logical-CPU enumeration, measured frequency (74.539 MHz), and overall/per-CPU utilisation worked. The model string describes the processor family; cache information was unavailable.
+- Approximately 27.13 MiB of RAM was visible to Linux, with 23.78 MiB available (87.66%) and no swap in use.
+- The GPU retriever found the Matrox display controller at `0000:00:0f.0` and returned its correct PCI vendor/device IDs. The vendor name remained Unknown and the model, driver and detailed telemetry remained N/A. This is successful PCI enumeration, not a failure to detect the GPU.
+- Unlike Milady Olivetti's ISA graphics, this PCI controller is visible to the retriever. Adding the Matrox vendor ID to the name lookup is a potential improvement; it would not establish support for telemetry.
+- CPU utilisation was 1.94% during the system-wide snapshot. It is not a measurement of Yanagi's isolated overhead; no sustained polling or performance benchmark was run.
+- SSH provided access to the actual machine, but Yanagi's networking/server functionality was not tested.
+
+This establishes an intermediate i586 hardware reference between Milady's i486 and later i686 machines, including native execution on a pre-MMX Pentium and PCI GPU enumeration on a legacy system.
+
 ## Adding future tests
 
 Append a numbered section for each additional machine or test run and update the summary table and compatibility matrix as appropriate. Retain historical results when the retriever implementation changes; record the version or commit so comparisons remain meaningful.
@@ -308,5 +373,7 @@ Working fields:
 Unavailable fields and known limitations:
 Unexpected issues:
 ```
+
+Next planned chronological test: Celeron-chan (Pentium III / i686) on 30 December 2026; no Yanagi result has been recorded yet.
 
 Potential future test coverage: legacy i686 systems, additional single-core systems, AMD GPUs, NVIDIA driver and detailed telemetry validation, and ARM hardware. Network operation and performance measurements should be documented separately once those tests are implemented.

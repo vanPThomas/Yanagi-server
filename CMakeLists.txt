@@ -42,6 +42,10 @@ target_compile_options(yanagi-server PRIVATE
 )
 
 # ---- Output directory ----------------------------------------
+set(YANAGI_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/bin"
+    CACHE PATH "Yanagi executable output directory"
+)
+
 set_target_properties(yanagi-server PROPERTIES
-    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/bin"
+    RUNTIME_OUTPUT_DIRECTORY "${YANAGI_OUTPUT_DIRECTORY}"
 )

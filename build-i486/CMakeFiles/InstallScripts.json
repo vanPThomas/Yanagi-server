@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/thomas/Development/Yanagi-server/build-i486/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

@@ -1,0 +1,3 @@
+/home/thomas/Development/Yanagi-server/build-i486/CMakeFiles/yanagi-server.dir
+/home/thomas/Development/Yanagi-server/build-i486/CMakeFiles/edit_cache.dir
+/home/thomas/Development/Yanagi-server/build-i486/CMakeFiles/rebuild_cache.dir
