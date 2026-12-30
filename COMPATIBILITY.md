@@ -12,10 +12,13 @@ These are **compatibility and functionality tests, not performance benchmarks**.
 | Milady Olivetti | 1994 | Intel 486 DX/2 | i486 | SHORK 486 Linux | PASS (core retrieval) | 2026-12-24 |
 | Nadja | Core 2 era (exact year not recorded) | Intel Core 2 Duo T5450 | x86-64 | Ubuntu Server (headless) | PASS (core retrieval) | 2026-12-28 |
 | THE Pentium 75 | Mid-1990s (family PC acquired in 1998) | Intel Pentium-S 75 MHz | i586 hardware / i486 compiler target | SHORK 486 Linux | PASS (core retrieval) | 2026-12-29 |
+| Celeron-chan | 2000 (purchased new) | Intel Pentium III (Coppermine), 650 MHz class | i686 hardware / native 32-bit build | Tiny Core Linux | PASS (core retrieval) | 2026-12-30 |
 
 Sekhmet and Milady ran the same C++20 retriever source and one-shot test harness. Milady required a separate cross-compiled executable, but no source-level compatibility modifications. Nadja successfully ran the existing x86-64 executable on a freshly installed Ubuntu Server system without any additional dependency installation reported.
 
 THE Pentium 75 was tested with the i486 cross-compilation workflow on Sekhmet and the resulting executable was run locally on the physical Pentium via SSH. No retriever source modification was reported; the build procedure proposed a configurable CMake output directory to retain the native executable.
+
+Celeron-chan compiled Yanagi natively on the physical machine and executed the resulting binary twice successfully. This is the first reported native build on an i686-era system in this log. Exact compiler version, build flags, executable format and build duration were not recorded.
 
 The exact Git commit and executable hashes were not captured during these runs; record these for future tests where available.
 
@@ -49,24 +52,24 @@ For the standalone i486 build on Milady, substitute `./yanagi-486` for `./bin/ya
 
 ## Retriever compatibility matrix
 
-| Functionality | Sekhmet | Milady Olivetti | Nadja | THE Pentium 75 |
-| --- | --- | --- | --- | --- |
-| CPU identification | PASS | PASS | PASS | PASS |
-| Logical CPU enumeration | PASS (8) | PASS (1) | PASS (2) | PASS (1) |
-| CPU frequency | PASS | N/A (not reported) | PASS | PASS |
-| CPU cache information | PASS | N/A (not reported) | PASS | N/A (not reported) |
-| Overall CPU utilisation | PASS | PASS | PASS | PASS |
-| Per-logical-CPU utilisation | PASS | PASS | PASS | PASS |
-| RAM total and available | PASS | PASS | PASS | PASS |
-| Swap total and free | PASS | PASS | PASS | PASS |
-| GPU retriever execution | PASS | PASS | PASS | PASS |
-| PCI GPU identification | PASS (Intel) | N/A (no PCI display controller found) | PASS (NVIDIA, `10de:0426`) | PASS (Matrox PCI ID `102b:0519`; vendor name Unknown) |
-| GPU driver identification | PASS (`i915`) | N/A | N/A (not reported) | N/A (not reported) |
-| GPU model name | N/A (not implemented) | N/A | N/A (not returned) | N/A (not returned) |
-| GPU clock frequency | N/A (not implemented) | N/A | N/A (not returned) | N/A (not returned) |
-| GPU utilisation, VRAM, temperature, fan and power | N/A (not returned) | N/A | N/A (not returned) | N/A (not returned) |
-| Network/server operation | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED |
-| Application resource overhead | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED |
+| Functionality | Sekhmet | Milady Olivetti | Nadja | THE Pentium 75 | Celeron-chan |
+| --- | --- | --- | --- | --- | --- |
+| CPU identification | PASS | PASS | PASS | PASS | PASS |
+| Logical CPU enumeration | PASS (8) | PASS (1) | PASS (2) | PASS (1) | PASS (1) |
+| CPU frequency | PASS | N/A (not reported) | PASS | PASS | PASS |
+| CPU cache information | PASS | N/A (not reported) | PASS | N/A (not reported) | PASS |
+| Overall CPU utilisation | PASS | PASS | PASS | PASS | PASS |
+| Per-logical-CPU utilisation | PASS | PASS | PASS | PASS | PASS |
+| RAM total and available | PASS | PASS | PASS | PASS | PASS |
+| Swap total and free | PASS | PASS | PASS | PASS | PASS |
+| GPU retriever execution | PASS | PASS | PASS | PASS | PASS |
+| PCI GPU identification | PASS (Intel) | N/A (no PCI display controller found) | PASS (NVIDIA, `10de:0426`) | PASS (Matrox PCI ID `102b:0519`; vendor name Unknown) | PASS (two controllers: NVIDIA `10de:0181`, Intel `8086:7121`) |
+| GPU driver identification | PASS (`i915`) | N/A | N/A (not reported) | N/A (not reported) | N/A (not reported) |
+| GPU model name | N/A (not implemented) | N/A | N/A (not returned) | N/A (not returned) | N/A (not returned) |
+| GPU clock frequency | N/A (not implemented) | N/A | N/A (not returned) | N/A (not returned) | N/A (not returned) |
+| GPU utilisation, VRAM, temperature, fan and power | N/A (not returned) | N/A | N/A (not returned) | N/A (not returned) | N/A (not returned) |
+| Network/server operation | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED |
+| Application resource overhead | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED (one-shot timing only) |
 
 ## Test 001 — Sekhmet
 
@@ -341,6 +344,149 @@ Power: N/A
 
 This establishes an intermediate i586 hardware reference between Milady's i486 and later i686 machines, including native execution on a pre-MMX Pentium and PCI GPU enumeration on a legacy system.
 
+## Test 005 — Celeron-chan
+
+**Date:** 2026-12-30  
+**Machine:** Mini-tower family PC purchased new in 2000 (26 years old at the time of the test)  
+**CPU:** Intel Pentium III (Coppermine), 650 MHz class, one logical CPU; reported at 651.481 MHz with 256 KB cache  
+**RAM:** 375,796 KiB Linux-visible (approximately 367 MiB); installed physical capacity not independently verified in this run  
+**Graphics:** NVIDIA GeForce4 MX 440 (NV18, PCI ID `10de:0181`) and Intel 82810 integrated chipset graphics (PCI ID `8086:7121`); model names independently identified from the PCI IDs, not returned by Yanagi  
+**OS:** Tiny Core Linux (release and kernel not recorded in this run)  
+**Architecture / compiler target:** Physical i686-class x86 CPU; native 32-bit compilation reported by the owner (exact compiler target and ELF format not inspected)  
+**Build:** Native compilation on Celeron-chan herself, followed by two successful local executions of `./bin/yanagi-server`. The owner reported that compilation completed successfully but took some time. Exact CMake configuration, compiler version, compilation duration, executable size, linkage and hash were not captured.  
+**Source changes required:** None reported.
+
+Historically, the machine was referred to as "the Celeron", hence the fleet name Celeron-chan. The case bears an original-looking Intel Inside Celeron sticker, but the CPU model, frequency and 256 KB cache reported by Linux are consistent with a Pentium III Coppermine. The owner states that the PC was purchased new in 2000. It may have been assembled using a differently labelled case; the origin of the discrepancy is not verified. The historical fleet name is retained.
+
+### Raw test output — first execution
+
+```text
+=== CPU INFORMATION ===
+
+CPU 0
+Model: Pentium III (Coppermine)
+Frequency (MHz): 651.481
+Cache: 256 KB
+
+=== CPU UTILISATION ===
+Total CPU: 1.01%
+CPU 0: 1.01%
+
+=== RAM INFORMATION ===
+RAM total: 375796 KiB
+RAM available: 282912 KiB
+Swap total: 1130572 KiB
+Swap free: 1130572 KiB
+
+=== GPU INFORMATION ===
+
+PCI address: 0000:01:04.0
+Vendor ID: 0x10de
+Device ID: 0x0181
+Vendor: NVIDIA
+Model: N/A
+Driver: N/A
+Utilisation: N/A
+Clock: N/A
+VRAM total: N/A
+VRAM used: N/A
+Temperature: N/A
+Fan speed: N/A
+Power: N/A
+
+PCI address: 0000:00:01.0
+Vendor ID: 0x8086
+Device ID: 0x7121
+Vendor: Intel
+Model: N/A
+Driver: N/A
+Utilisation: N/A
+Clock: N/A
+VRAM total: N/A
+VRAM used: N/A
+Temperature: N/A
+Fan speed: N/A
+Power: N/A
+```
+
+### Raw test output — second execution with timing
+
+Command: `time ./bin/yanagi-server`
+
+```text
+=== CPU INFORMATION ===
+
+CPU 0
+Model: Pentium III (Coppermine)
+Frequency (MHz): 651.481
+Cache: 256 KB
+
+=== CPU UTILISATION ===
+Total CPU: 1.01%
+CPU 0: 1.01%
+
+=== RAM INFORMATION ===
+RAM total: 375796 KiB
+RAM available: 282860 KiB
+Swap total: 1130572 KiB
+Swap free: 1130572 KiB
+
+=== GPU INFORMATION ===
+
+PCI address: 0000:01:04.0
+Vendor ID: 0x10de
+Device ID: 0x0181
+Vendor: NVIDIA
+Model: N/A
+Driver: N/A
+Utilisation: N/A
+Clock: N/A
+VRAM total: N/A
+VRAM used: N/A
+Temperature: N/A
+Fan speed: N/A
+Power: N/A
+
+PCI address: 0000:00:01.0
+Vendor ID: 0x8086
+Device ID: 0x7121
+Vendor: Intel
+Model: N/A
+Driver: N/A
+Utilisation: N/A
+Clock: N/A
+VRAM total: N/A
+VRAM used: N/A
+Temperature: N/A
+Fan speed: N/A
+Power: N/A
+real    0m 1.03s
+user    0m 0.00s
+sys     0m 0.01s
+```
+
+### PCI display controller identification
+
+| PCI address | PCI vendor/device ID | Yanagi vendor | Independently identified device |
+| --- | --- | --- | --- |
+| `0000:01:04.0` | `10de:0181` | NVIDIA | GeForce4 MX 440 with AGP 8x support (NV18) |
+| `0000:00:01.0` | `8086:7121` | Intel | Intel 82810 chipset graphics controller |
+
+The NVIDIA device model is listed in the [NVIDIA GPU device ID reference](https://download.nvidia.com/developer/SDK/Individual_Samples/DEMOS/common/src/VenderDeviceIDsExample/docs/Device_IDs.pdf). The Intel device is identified in the [Intel 810 Chipset Family Programmer's Reference Manual](https://downloads.bl4ckb0x.de/download.intel.com/design/chipsets/manuals/29802601.pdf). These are external identifications; Yanagi itself reported both model names as N/A. Both device addresses, vendor IDs, device IDs and vendor names were returned on both executions. No conclusion about the actual bus interface or active display device is drawn from the model name alone.
+
+### Outcome
+
+**PASS — Yanagi compiled natively and all four retrievers executed successfully on a physical single-core Pentium III-era machine.**
+
+- CPU identification, logical CPU enumeration, frequency, cache and overall/per-CPU utilisation were returned successfully. The system-wide CPU utilisation snapshot was 1.01% in both runs.
+- RAM and swap retrieval succeeded. Linux reported approximately 367 MiB total RAM, with approximately 276 MiB available (75.27% in the timed run), and approximately 1,104 MiB of configured swap, none of which was in use during either snapshot.
+- The GPU retriever successfully enumerated two PCI display controllers. Both vendor names were resolved. Model names, drivers and advanced telemetry were unavailable and correctly displayed as N/A, without causing a crash.
+- The timed execution took 1.03 seconds wall-clock, with 0.00 seconds reported user CPU time and 0.01 seconds reported system CPU time. The deliberate one-second CPU sampling interval explains most of the elapsed time. The coarse one-shot timing supports low CPU cost for this particular run but is not a precise or sustained overhead benchmark. The reported system-wide CPU utilisation is not isolated process utilisation.
+- The same core functionality succeeded in both invocations. No network/server operation, long-term polling, memory footprint or stress benchmark was performed.
+- Unlike the i486 and i586 tests, the executable was built on the target machine itself, demonstrating native development-toolchain and runtime compatibility on legacy i686 hardware.
+
+Celeron-chan adds Tiny Core Linux, native i686 compilation, and simultaneous integrated/discrete PCI GPU enumeration to the current compatibility coverage.
+
 ## Adding future tests
 
 Append a numbered section for each additional machine or test run and update the summary table and compatibility matrix as appropriate. Retain historical results when the retriever implementation changes; record the version or commit so comparisons remain meaningful.
@@ -374,6 +520,4 @@ Unavailable fields and known limitations:
 Unexpected issues:
 ```
 
-Next planned chronological test: Celeron-chan (Pentium III / i686) on 30 December 2026; no Yanagi result has been recorded yet.
-
-Potential future test coverage: legacy i686 systems, additional single-core systems, AMD GPUs, NVIDIA driver and detailed telemetry validation, and ARM hardware. Network operation and performance measurements should be documented separately once those tests are implemented.
+Potential future test coverage: additional legacy i686 and single-core systems, AMD GPUs, NVIDIA driver and detailed telemetry validation, and ARM hardware. Network operation and performance measurements should be documented separately once those tests are implemented.
