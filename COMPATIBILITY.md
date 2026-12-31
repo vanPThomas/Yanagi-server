@@ -13,12 +13,15 @@ These are **compatibility and functionality tests, not performance benchmarks**.
 | Nadja | Core 2 era (exact year not recorded) | Intel Core 2 Duo T5450 | x86-64 | Ubuntu Server (headless) | PASS (core retrieval) | 2026-12-28 |
 | THE Pentium 75 | Mid-1990s (family PC acquired in 1998) | Intel Pentium-S 75 MHz | i586 hardware / i486 compiler target | SHORK 486 Linux | PASS (core retrieval) | 2026-12-29 |
 | Celeron-chan | 2000 (purchased new) | Intel Pentium III (Coppermine), 650 MHz class | i686 hardware / native 32-bit build | Tiny Core Linux | PASS (core retrieval) | 2026-12-30 |
+| Urumi | Haswell era (exact assembly year not recorded) | Intel Core i5-4440 | x86-64 | Manjaro Linux | PASS (core retrieval and GPU sensors) | 2026-12-31 |
 
 Sekhmet and Milady ran the same C++20 retriever source and one-shot test harness. Milady required a separate cross-compiled executable, but no source-level compatibility modifications. Nadja successfully ran the existing x86-64 executable on a freshly installed Ubuntu Server system without any additional dependency installation reported.
 
 THE Pentium 75 was tested with the i486 cross-compilation workflow on Sekhmet and the resulting executable was run locally on the physical Pentium via SSH. No retriever source modification was reported; the build procedure proposed a configurable CMake output directory to retain the native executable.
 
 Celeron-chan compiled Yanagi natively on the physical machine and executed the resulting binary twice successfully. This is the first reported native build on an i686-era system in this log. Exact compiler version, build flags, executable format and build duration were not recorded.
+
+Urumi compiled Yanagi natively and executed it on an active 24/7 server running other services. This was the first test in this log to return GPU temperature, fan speed and power readings. It also confirms successful RAM/swap retrieval on a system without configured swap.
 
 The exact Git commit and executable hashes were not captured during these runs; record these for future tests where available.
 
@@ -52,24 +55,28 @@ For the standalone i486 build on Milady, substitute `./yanagi-486` for `./bin/ya
 
 ## Retriever compatibility matrix
 
-| Functionality | Sekhmet | Milady Olivetti | Nadja | THE Pentium 75 | Celeron-chan |
-| --- | --- | --- | --- | --- | --- |
-| CPU identification | PASS | PASS | PASS | PASS | PASS |
-| Logical CPU enumeration | PASS (8) | PASS (1) | PASS (2) | PASS (1) | PASS (1) |
-| CPU frequency | PASS | N/A (not reported) | PASS | PASS | PASS |
-| CPU cache information | PASS | N/A (not reported) | PASS | N/A (not reported) | PASS |
-| Overall CPU utilisation | PASS | PASS | PASS | PASS | PASS |
-| Per-logical-CPU utilisation | PASS | PASS | PASS | PASS | PASS |
-| RAM total and available | PASS | PASS | PASS | PASS | PASS |
-| Swap total and free | PASS | PASS | PASS | PASS | PASS |
-| GPU retriever execution | PASS | PASS | PASS | PASS | PASS |
-| PCI GPU identification | PASS (Intel) | N/A (no PCI display controller found) | PASS (NVIDIA, `10de:0426`) | PASS (Matrox PCI ID `102b:0519`; vendor name Unknown) | PASS (two controllers: NVIDIA `10de:0181`, Intel `8086:7121`) |
-| GPU driver identification | PASS (`i915`) | N/A | N/A (not reported) | N/A (not reported) | N/A (not reported) |
-| GPU model name | N/A (not implemented) | N/A | N/A (not returned) | N/A (not returned) | N/A (not returned) |
-| GPU clock frequency | N/A (not implemented) | N/A | N/A (not returned) | N/A (not returned) | N/A (not returned) |
-| GPU utilisation, VRAM, temperature, fan and power | N/A (not returned) | N/A | N/A (not returned) | N/A (not returned) | N/A (not returned) |
-| Network/server operation | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED |
-| Application resource overhead | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED (one-shot timing only) |
+| Functionality | Sekhmet | Milady Olivetti | Nadja | THE Pentium 75 | Celeron-chan | Urumi |
+| --- | --- | --- | --- | --- | --- | --- |
+| CPU identification | PASS | PASS | PASS | PASS | PASS | PASS |
+| Logical CPU enumeration | PASS (8) | PASS (1) | PASS (2) | PASS (1) | PASS (1) | PASS (4) |
+| CPU frequency | PASS | N/A (not reported) | PASS | PASS | PASS | PASS |
+| CPU cache information | PASS | N/A (not reported) | PASS | N/A (not reported) | PASS | PASS |
+| Overall CPU utilisation | PASS | PASS | PASS | PASS | PASS | PASS |
+| Per-logical-CPU utilisation | PASS | PASS | PASS | PASS | PASS | PASS |
+| RAM total and available | PASS | PASS | PASS | PASS | PASS | PASS |
+| Swap total and free | PASS | PASS | PASS | PASS | PASS | PASS (no configured swap) |
+| GPU retriever execution | PASS | PASS | PASS | PASS | PASS | PASS |
+| PCI GPU identification | PASS (Intel) | N/A (no PCI display controller found) | PASS (NVIDIA, `10de:0426`) | PASS (Matrox PCI ID `102b:0519`; vendor name Unknown) | PASS (two controllers: NVIDIA `10de:0181`, Intel `8086:7121`) | PASS (NVIDIA, `10de:1187`) |
+| GPU driver identification | PASS (`i915`) | N/A | N/A (not reported) | N/A (not reported) | N/A (not reported) | PASS (`nouveau`) |
+| GPU model name | N/A (not implemented) | N/A | N/A (not returned) | N/A (not returned) | N/A (not returned) | N/A (not returned) |
+| GPU clock frequency | N/A (not implemented) | N/A | N/A (not returned) | N/A (not returned) | N/A (not returned) | N/A (not returned) |
+| GPU utilisation | N/A (not returned) | N/A | N/A (not returned) | N/A (not returned) | N/A (not returned) | N/A (not returned) |
+| GPU VRAM total and used | N/A (not returned) | N/A | N/A (not returned) | N/A (not returned) | N/A (not returned) | N/A (not returned) |
+| GPU temperature | N/A (not returned) | N/A | N/A (not returned) | N/A (not returned) | N/A (not returned) | PASS (31.00 C) |
+| GPU fan speed | N/A (not returned) | N/A | N/A (not returned) | N/A (not returned) | N/A (not returned) | PASS (1140 RPM) |
+| GPU power | N/A (not returned) | N/A | N/A (not returned) | N/A (not returned) | N/A (not returned) | PASS (23.86 W) |
+| Network/server operation | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED |
+| Application resource overhead | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED (one-shot timing only) | NOT TESTED (one-shot timing only) |
 
 ## Test 001 — Sekhmet
 
@@ -487,6 +494,113 @@ The NVIDIA device model is listed in the [NVIDIA GPU device ID reference](https:
 
 Celeron-chan adds Tiny Core Linux, native i686 compilation, and simultaneous integrated/discrete PCI GPU enumeration to the current compatibility coverage.
 
+## Test 006 — Urumi
+
+**Date:** 2026-12-31  
+**Machine:** Active 24/7 fleet server (Haswell-era hardware; exact assembly year not recorded)  
+**CPU:** Intel Core i5-4440 (3.10 GHz nominal, four physical cores and four logical CPUs)  
+**RAM:** 8 GB installed; 8,060,180 KiB Linux-visible  
+**Graphics:** NVIDIA GeForce GTX 760 (PCI ID `10de:1187`, identified independently); `nouveau` driver  
+**OS:** Manjaro Linux (release and running kernel not recorded in this run)  
+**Architecture / compiler target:** x86-64 hardware; native compilation  
+**Build:** The initial CMake invocation returned `cmake: command not found`. Installation of the standard Manjaro development packages (`base-devel`, `cmake`) was suggested; the exact installation and compilation logs were not supplied. The owner subsequently executed the locally compiled Yanagi binary successfully. Exact compiler version, CMake flags, build duration, executable size, linkage and hash were not recorded.  
+**Source changes required:** None reported.
+
+Urumi is an active server hosting the fleet's Gitea repositories and other production services. Unlike a dedicated retro test machine, she provides a reference for running the retrievers alongside an existing server workload. This test did not exercise Yanagi's own network/server functionality or establish the impact of sustained polling.
+
+### Raw test output
+
+Command: `time ./bin/yanagi-server`
+
+```text
+=== CPU INFORMATION ===
+
+CPU 0
+Model: Intel(R) Core(TM) i5-4440 CPU @ 3.10GHz
+Frequency (MHz): 800.119
+Cache: 6144 KB
+
+CPU 1
+Model: Intel(R) Core(TM) i5-4440 CPU @ 3.10GHz
+Frequency (MHz): 2200.000
+Cache: 6144 KB
+
+CPU 2
+Model: Intel(R) Core(TM) i5-4440 CPU @ 3.10GHz
+Frequency (MHz): 800.000
+Cache: 6144 KB
+
+CPU 3
+Model: Intel(R) Core(TM) i5-4440 CPU @ 3.10GHz
+Frequency (MHz): 800.000
+Cache: 6144 KB
+
+=== CPU UTILISATION ===
+Total CPU: 2.27%
+CPU 0: 1.01%
+CPU 1: 3.06%
+CPU 2: 2.02%
+CPU 3: 2.02%
+
+=== RAM INFORMATION ===
+RAM total: 8060180 KiB
+RAM available: 6666644 KiB
+Swap total: 0 KiB
+Swap free: 0 KiB
+
+=== GPU INFORMATION ===
+
+PCI address: 0000:01:00.0
+Vendor ID: 0x10de
+Device ID: 0x1187
+Vendor: NVIDIA
+Model: N/A
+Driver: nouveau
+Utilisation: N/A
+Clock: N/A
+VRAM total: N/A
+VRAM used: N/A
+Temperature: 31.00 C
+Fan speed: 1140 RPM
+Power: 23.86 W
+
+real    0m1.014s
+user    0m0.000s
+sys     0m0.011s
+```
+
+### GPU telemetry results
+
+| Field | Reported value | Retrieval result |
+| --- | --- | --- |
+| PCI address | `0000:01:00.0` | PASS |
+| Vendor/device ID | `10de:1187` | PASS |
+| Vendor | NVIDIA | PASS |
+| Model | N/A | N/A |
+| Driver | `nouveau` | PASS |
+| Temperature | 31.00 C | PASS |
+| Fan speed | 1140 RPM | PASS |
+| Power | 23.86 W | PASS |
+| Utilisation | N/A | N/A |
+| Clock | N/A | N/A |
+| VRAM total | N/A | N/A |
+| VRAM used | N/A | N/A |
+
+The PCI ID `10de:1187` corresponds to a GeForce GTX 760 according to [NVIDIA's supported GPU device list](https://download.nvidia.com/XFree86/Linux-x86_64/319.32/README/supportedchips.html). This identifies the device independently; Yanagi's model field itself remains N/A. The sensor values demonstrate successful retrieval through the available driver interfaces, but their accuracy and exact power-measurement semantics have not been independently validated.
+
+### Outcome
+
+**PASS — all four retrievers executed successfully on Urumi, including the first recorded successful retrieval of detailed GPU sensor values.**
+
+- All four logical CPUs were enumerated. CPU model, per-CPU frequency, shared 6144 KB cache and overall/per-CPU utilisation were returned. The shared cache field must not be added across CPUs.
+- System-wide CPU utilisation was 2.27% in this snapshot. This is not a measurement of Yanagi's isolated resource use.
+- RAM retrieval reported approximately 7.69 GiB total and 6.36 GiB available (82.71%). Swap total and free were both zero, which correctly represents a system with no configured swap.
+- The NVIDIA PCI display controller was detected, and the `nouveau` driver was identified. Temperature (31.00 C), fan speed (1140 RPM) and power (23.86 W) were retrieved. Model, clock, utilisation and both VRAM fields remained unavailable and were correctly displayed as N/A.
+- The timed execution took 1.014 seconds wall-clock, with 0.000 seconds reported user CPU time and 0.011 seconds reported system CPU time. Most elapsed time is accounted for by the deliberate one-second CPU sampling interval. This is one-shot timing, not a statistically meaningful performance benchmark or measurement of long-term polling overhead.
+- The application completed its local snapshot while the normal server services were running. No Yanagi network/server test, sustained polling, memory-footprint measurement or stress test was performed.
+
+Urumi adds Manjaro Linux, an active server workload, a zero-swap configuration and verified availability of GPU temperature, fan-speed and power fields through `nouveau` to the compatibility coverage.
+
 ## Adding future tests
 
 Append a numbered section for each additional machine or test run and update the summary table and compatibility matrix as appropriate. Retain historical results when the retriever implementation changes; record the version or commit so comparisons remain meaningful.
@@ -520,4 +634,4 @@ Unavailable fields and known limitations:
 Unexpected issues:
 ```
 
-Potential future test coverage: additional legacy i686 and single-core systems, AMD GPUs, NVIDIA driver and detailed telemetry validation, and ARM hardware. Network operation and performance measurements should be documented separately once those tests are implemented.
+Potential future test coverage: additional legacy i686 and single-core systems, AMD GPUs, additional NVIDIA driver configurations, independent sensor validation, and ARM hardware. Network operation and performance measurements should be documented separately once those tests are implemented.
