@@ -14,6 +14,7 @@ These are **compatibility and functionality tests, not performance benchmarks**.
 | THE Pentium 75 | Mid-1990s (family PC acquired in 1998) | Intel Pentium-S 75 MHz | i586 hardware / i486 compiler target | SHORK 486 Linux | PASS (core retrieval) | 2026-12-29 |
 | Celeron-chan | 2000 (purchased new) | Intel Pentium III (Coppermine), 650 MHz class | i686 hardware / native 32-bit build | Tiny Core Linux | PASS (core retrieval) | 2026-12-30 |
 | Urumi | Haswell era (exact assembly year not recorded) | Intel Core i5-4440 | x86-64 | Manjaro Linux | PASS (core retrieval and GPU sensors) | 2026-12-31 |
+| Yuriko | Core 2 Quad era (exact manufacture year not recorded) | Intel Core 2 Quad Q9400 | x86-64 hardware | Arch Linux (headless) | PASS (core retrieval) | 2027-01-01 |
 
 Sekhmet and Milady ran the same C++20 retriever source and one-shot test harness. Milady required a separate cross-compiled executable, but no source-level compatibility modifications. Nadja successfully ran the existing x86-64 executable on a freshly installed Ubuntu Server system without any additional dependency installation reported.
 
@@ -22,6 +23,8 @@ THE Pentium 75 was tested with the i486 cross-compilation workflow on Sekhmet an
 Celeron-chan compiled Yanagi natively on the physical machine and executed the resulting binary twice successfully. This is the first reported native build on an i686-era system in this log. Exact compiler version, build flags, executable format and build duration were not recorded.
 
 Urumi compiled Yanagi natively and executed it on an active 24/7 server running other services. This was the first test in this log to return GPU temperature, fan speed and power readings. It also confirms successful RAM/swap retrieval on a system without configured swap.
+
+Yuriko successfully executed the one-shot test on a headless Arch Linux Dell OptiPlex 780 with a Core 2 Quad Q9400. The retriever enumerated two PCI functions of her Intel integrated graphics, including one bound to `i915`. No detailed GPU telemetry was returned.
 
 The exact Git commit and executable hashes were not captured during these runs; record these for future tests where available.
 
@@ -55,28 +58,28 @@ For the standalone i486 build on Milady, substitute `./yanagi-486` for `./bin/ya
 
 ## Retriever compatibility matrix
 
-| Functionality | Sekhmet | Milady Olivetti | Nadja | THE Pentium 75 | Celeron-chan | Urumi |
-| --- | --- | --- | --- | --- | --- | --- |
-| CPU identification | PASS | PASS | PASS | PASS | PASS | PASS |
-| Logical CPU enumeration | PASS (8) | PASS (1) | PASS (2) | PASS (1) | PASS (1) | PASS (4) |
-| CPU frequency | PASS | N/A (not reported) | PASS | PASS | PASS | PASS |
-| CPU cache information | PASS | N/A (not reported) | PASS | N/A (not reported) | PASS | PASS |
-| Overall CPU utilisation | PASS | PASS | PASS | PASS | PASS | PASS |
-| Per-logical-CPU utilisation | PASS | PASS | PASS | PASS | PASS | PASS |
-| RAM total and available | PASS | PASS | PASS | PASS | PASS | PASS |
-| Swap total and free | PASS | PASS | PASS | PASS | PASS | PASS (no configured swap) |
-| GPU retriever execution | PASS | PASS | PASS | PASS | PASS | PASS |
-| PCI GPU identification | PASS (Intel) | N/A (no PCI display controller found) | PASS (NVIDIA, `10de:0426`) | PASS (Matrox PCI ID `102b:0519`; vendor name Unknown) | PASS (two controllers: NVIDIA `10de:0181`, Intel `8086:7121`) | PASS (NVIDIA, `10de:1187`) |
-| GPU driver identification | PASS (`i915`) | N/A | N/A (not reported) | N/A (not reported) | N/A (not reported) | PASS (`nouveau`) |
-| GPU model name | N/A (not implemented) | N/A | N/A (not returned) | N/A (not returned) | N/A (not returned) | N/A (not returned) |
-| GPU clock frequency | N/A (not implemented) | N/A | N/A (not returned) | N/A (not returned) | N/A (not returned) | N/A (not returned) |
-| GPU utilisation | N/A (not returned) | N/A | N/A (not returned) | N/A (not returned) | N/A (not returned) | N/A (not returned) |
-| GPU VRAM total and used | N/A (not returned) | N/A | N/A (not returned) | N/A (not returned) | N/A (not returned) | N/A (not returned) |
-| GPU temperature | N/A (not returned) | N/A | N/A (not returned) | N/A (not returned) | N/A (not returned) | PASS (31.00 C) |
-| GPU fan speed | N/A (not returned) | N/A | N/A (not returned) | N/A (not returned) | N/A (not returned) | PASS (1140 RPM) |
-| GPU power | N/A (not returned) | N/A | N/A (not returned) | N/A (not returned) | N/A (not returned) | PASS (23.86 W) |
-| Network/server operation | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED |
-| Application resource overhead | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED (one-shot timing only) | NOT TESTED (one-shot timing only) |
+| Functionality | Sekhmet | Milady Olivetti | Nadja | THE Pentium 75 | Celeron-chan | Urumi | Yuriko |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| CPU identification | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| Logical CPU enumeration | PASS (8) | PASS (1) | PASS (2) | PASS (1) | PASS (1) | PASS (4) | PASS (4) |
+| CPU frequency | PASS | N/A (not reported) | PASS | PASS | PASS | PASS | PASS |
+| CPU cache information | PASS | N/A (not reported) | PASS | N/A (not reported) | PASS | PASS | PASS |
+| Overall CPU utilisation | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| Per-logical-CPU utilisation | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| RAM total and available | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| Swap total and free | PASS | PASS | PASS | PASS | PASS | PASS (no configured swap) | PASS |
+| GPU retriever execution | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| PCI GPU identification | PASS (Intel) | N/A (no PCI display controller found) | PASS (NVIDIA, `10de:0426`) | PASS (Matrox PCI ID `102b:0519`; vendor name Unknown) | PASS (two controllers: NVIDIA `10de:0181`, Intel `8086:7121`) | PASS (NVIDIA, `10de:1187`) | PASS (Intel PCI functions `8086:2e12`, `8086:2e13`) |
+| GPU driver identification | PASS (`i915`) | N/A | N/A (not reported) | N/A (not reported) | N/A (not reported) | PASS (`nouveau`) | PASS (`i915` on `2e12`; N/A on `2e13`) |
+| GPU model name | N/A (not implemented) | N/A | N/A (not returned) | N/A (not returned) | N/A (not returned) | N/A (not returned) | N/A (not returned) |
+| GPU clock frequency | N/A (not implemented) | N/A | N/A (not returned) | N/A (not returned) | N/A (not returned) | N/A (not returned) | N/A (not returned) |
+| GPU utilisation | N/A (not returned) | N/A | N/A (not returned) | N/A (not returned) | N/A (not returned) | N/A (not returned) | N/A (not returned) |
+| GPU VRAM total and used | N/A (not returned) | N/A | N/A (not returned) | N/A (not returned) | N/A (not returned) | N/A (not returned) | N/A (not returned) |
+| GPU temperature | N/A (not returned) | N/A | N/A (not returned) | N/A (not returned) | N/A (not returned) | PASS (31.00 C) | N/A (not returned) |
+| GPU fan speed | N/A (not returned) | N/A | N/A (not returned) | N/A (not returned) | N/A (not returned) | PASS (1140 RPM) | N/A (not returned) |
+| GPU power | N/A (not returned) | N/A | N/A (not returned) | N/A (not returned) | N/A (not returned) | PASS (23.86 W) | N/A (not returned) |
+| Network/server operation | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED |
+| Application resource overhead | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED (one-shot timing only) | NOT TESTED (one-shot timing only) | NOT TESTED (one-shot timing only) |
 
 ## Test 001 — Sekhmet
 
@@ -600,6 +603,118 @@ The PCI ID `10de:1187` corresponds to a GeForce GTX 760 according to [NVIDIA's s
 - The application completed its local snapshot while the normal server services were running. No Yanagi network/server test, sustained polling, memory-footprint measurement or stress test was performed.
 
 Urumi adds Manjaro Linux, an active server workload, a zero-swap configuration and verified availability of GPU temperature, fan-speed and power fields through `nouveau` to the compatibility coverage.
+
+## Test 007 — Yuriko
+
+**Date:** 2027-01-01  
+**Machine:** Dell OptiPlex 780 (Core 2 Quad era; exact manufacture year not recorded)  
+**CPU:** Intel Core 2 Quad Q9400 (2.66 GHz nominal, four physical cores and four logical CPUs)  
+**RAM:** 4 GB DDR2 installed according to the fleet baseline; 3,833,724 KiB Linux-visible  
+**Graphics:** Intel 4 Series integrated graphics (GMA 4500 family, recorded in the fleet hardware baseline), PCI IDs `8086:2e12` and `8086:2e13`; `i915` bound to `2e12`  
+**OS:** Arch Linux (headless via SSH; exact release and running kernel not recorded in this run)  
+**Architecture / compiler target:** x86-64 hardware; exact executable architecture and compiler flags not inspected in this test  
+**Build:** Native compilation was proposed. The supplied terminal transcript confirms successful local execution of `./bin/yanagi-server` on Yuriko, but does not include the build log, compiler version, compilation duration, executable linkage, size, Git commit or hash.  
+**Source changes required:** None reported.
+
+Yuriko is the fleet's headless experimental and saturation-test workstation. Her hardware and operating system context are taken from the fleet overview; the following data are from the actual Yanagi run. This is the first recorded Core 2 Quad and headless Arch Linux test in the Yanagi compatibility log.
+
+### Raw test output
+
+Command: `time ./bin/yanagi-server`
+
+```text
+=== CPU INFORMATION ===
+
+CPU 0
+Model: Intel(R) Core(TM)2 Quad CPU    Q9400  @ 2.66GHz
+Frequency (MHz): 2660.114
+Cache: 3072 KB
+
+CPU 1
+Model: Intel(R) Core(TM)2 Quad CPU    Q9400  @ 2.66GHz
+Frequency (MHz): 2660.114
+Cache: 3072 KB
+
+CPU 2
+Model: Intel(R) Core(TM)2 Quad CPU    Q9400  @ 2.66GHz
+Frequency (MHz): 2660.114
+Cache: 3072 KB
+
+CPU 3
+Model: Intel(R) Core(TM)2 Quad CPU    Q9400  @ 2.66GHz
+Frequency (MHz): 2660.114
+Cache: 3072 KB
+
+=== CPU UTILISATION ===
+Total CPU: 6.30%
+CPU 0: 5.05%
+CPU 1: 4.08%
+CPU 2: 7.07%
+CPU 3: 9.80%
+
+=== RAM INFORMATION ===
+RAM total: 3833724 KiB
+RAM available: 3181572 KiB
+Swap total: 1916412 KiB
+Swap free: 1916412 KiB
+
+=== GPU INFORMATION ===
+
+PCI address: 0000:00:02.1
+Vendor ID: 0x8086
+Device ID: 0x2e13
+Vendor: Intel
+Model: N/A
+Driver: N/A
+Utilisation: N/A
+Clock: N/A
+VRAM total: N/A
+VRAM used: N/A
+Temperature: N/A
+Fan speed: N/A
+Power: N/A
+
+PCI address: 0000:00:02.0
+Vendor ID: 0x8086
+Device ID: 0x2e12
+Vendor: Intel
+Model: N/A
+Driver: i915
+Utilisation: N/A
+Clock: N/A
+VRAM total: N/A
+VRAM used: N/A
+Temperature: N/A
+Fan speed: N/A
+Power: N/A
+
+real	0m1.004s
+user	0m0.001s
+sys	0m0.003s
+```
+
+### PCI display controller identification
+
+| PCI address | PCI vendor/device ID | Yanagi vendor | Yanagi driver | Independent identification |
+| --- | --- | --- | --- | --- |
+| `0000:00:02.1` | `8086:2e13` | Intel | N/A | Intel 4 Series integrated graphics controller, secondary PCI function |
+| `0000:00:02.0` | `8086:2e12` | Intel | `i915` | Intel 4 Series integrated graphics controller, primary PCI function |
+
+Both device IDs are listed as Intel 4 Series integrated graphics controllers in the [PCI Utilities device database](https://kernel.googlesource.com/pub/scm/utils/pciutils/pciutils/%2B/v3.1.0/pci.ids). The addresses identify two functions of the same PCI device, not evidence of two separate physical GPUs. Yanagi itself returned N/A for both model names. The absence of a reported driver on the secondary function is not evidence that the primary graphics driver is nonfunctional.
+
+### Outcome
+
+**PASS — all four retrievers executed successfully on a physical Core 2 Quad system and returned core information or graceful unavailable results.**
+
+- All four logical CPUs were enumerated correctly. CPU model, frequency (2660.114 MHz on each logical CPU), cache and overall/per-CPU utilisation were returned.
+- The Q9400 has 6 MB of L2 cache arranged as two shared 3 MB caches, as documented in [Intel's processor specification update](https://www.intel.la/content/dam/www/public/us/en/documents/specification-updates/core-2-extreme-quad-45nm-process-spec-update.pdf#page=16). The 3072 KB field repeated for each logical CPU must not be added across all four CPUs; cache topology is not independently retrieved by this Yanagi version.
+- System-wide CPU utilisation was 6.30% during the snapshot, not an isolated measurement of Yanagi's CPU usage.
+- RAM retrieval reported approximately 3.66 GiB total and 3.03 GiB available (83.0%). Approximately 1.83 GiB of swap was configured and none was in use during the snapshot.
+- Both Intel PCI graphics functions were detected, with vendor names and IDs returned. The primary function reported `i915`; the secondary function reported no driver. All detailed GPU telemetry fields were unavailable and correctly displayed as N/A.
+- The run took 1.004 seconds wall-clock, with 0.001 seconds reported user CPU time and 0.003 seconds reported system CPU time (0.004 seconds combined). The deliberate one-second sampling interval accounts for most elapsed time. This is a one-shot timing, not a sustained polling or resource-overhead benchmark.
+- Network/server operation, sustained polling, application memory footprint and stress behaviour were not tested.
+
+Yuriko adds an older quad-core x86-64 processor, a headless Arch Linux environment, and integrated graphics exposing multiple PCI functions to the compatibility coverage. This brings the recorded total to seven successful functional hardware compatibility tests, with no failed runs in the log to date.
 
 ## Adding future tests
 
