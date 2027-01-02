@@ -15,6 +15,7 @@ These are **compatibility and functionality tests, not performance benchmarks**.
 | Celeron-chan | 2000 (purchased new) | Intel Pentium III (Coppermine), 650 MHz class | i686 hardware / native 32-bit build | Tiny Core Linux | PASS (core retrieval) | 2026-12-30 |
 | Urumi | Haswell era (exact assembly year not recorded) | Intel Core i5-4440 | x86-64 | Manjaro Linux | PASS (core retrieval and GPU sensors) | 2026-12-31 |
 | Yuriko | Core 2 Quad era (exact manufacture year not recorded) | Intel Core 2 Quad Q9400 | x86-64 hardware | Arch Linux (headless) | PASS (core retrieval) | 2027-01-01 |
+| Hazuki | 2009 | Intel Celeron 900 | x86-64 hardware | Ubuntu Server 24.04 LTS | PASS (core retrieval) | 2027-01-02 |
 
 Sekhmet and Milady ran the same C++20 retriever source and one-shot test harness. Milady required a separate cross-compiled executable, but no source-level compatibility modifications. Nadja successfully ran the existing x86-64 executable on a freshly installed Ubuntu Server system without any additional dependency installation reported.
 
@@ -26,7 +27,9 @@ Urumi compiled Yanagi natively and executed it on an active 24/7 server running 
 
 Yuriko successfully executed the one-shot test on a headless Arch Linux Dell OptiPlex 780 with a Core 2 Quad Q9400. The retriever enumerated two PCI functions of her Intel integrated graphics, including one bound to `i915`. No detailed GPU telemetry was returned.
 
-The exact Git commit and executable hashes were not captured during these runs; record these for future tests where available.
+Hazuki successfully ran the test on a single-core x86-64 Celeron 900 after an Ubuntu Server update and reboot. Both Intel Mobile 4 Series graphics PCI functions were enumerated, with `i915` on the primary function. This is the first test to record both the running kernel and the installed compiler version alongside the repository HEAD.
+
+Exact Git commits were not captured for Tests 001–007; Test 008 records repository HEAD `d7435637c933f0152f01dfa56ca7208a8d90f360`. No executable hashes have been recorded. The repository revision is not independently tied to a specific binary build; record build provenance and hashes for future tests where available.
 
 ## Test procedure
 
@@ -58,28 +61,28 @@ For the standalone i486 build on Milady, substitute `./yanagi-486` for `./bin/ya
 
 ## Retriever compatibility matrix
 
-| Functionality | Sekhmet | Milady Olivetti | Nadja | THE Pentium 75 | Celeron-chan | Urumi | Yuriko |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| CPU identification | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
-| Logical CPU enumeration | PASS (8) | PASS (1) | PASS (2) | PASS (1) | PASS (1) | PASS (4) | PASS (4) |
-| CPU frequency | PASS | N/A (not reported) | PASS | PASS | PASS | PASS | PASS |
-| CPU cache information | PASS | N/A (not reported) | PASS | N/A (not reported) | PASS | PASS | PASS |
-| Overall CPU utilisation | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
-| Per-logical-CPU utilisation | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
-| RAM total and available | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
-| Swap total and free | PASS | PASS | PASS | PASS | PASS | PASS (no configured swap) | PASS |
-| GPU retriever execution | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
-| PCI GPU identification | PASS (Intel) | N/A (no PCI display controller found) | PASS (NVIDIA, `10de:0426`) | PASS (Matrox PCI ID `102b:0519`; vendor name Unknown) | PASS (two controllers: NVIDIA `10de:0181`, Intel `8086:7121`) | PASS (NVIDIA, `10de:1187`) | PASS (Intel PCI functions `8086:2e12`, `8086:2e13`) |
-| GPU driver identification | PASS (`i915`) | N/A | N/A (not reported) | N/A (not reported) | N/A (not reported) | PASS (`nouveau`) | PASS (`i915` on `2e12`; N/A on `2e13`) |
-| GPU model name | N/A (not implemented) | N/A | N/A (not returned) | N/A (not returned) | N/A (not returned) | N/A (not returned) | N/A (not returned) |
-| GPU clock frequency | N/A (not implemented) | N/A | N/A (not returned) | N/A (not returned) | N/A (not returned) | N/A (not returned) | N/A (not returned) |
-| GPU utilisation | N/A (not returned) | N/A | N/A (not returned) | N/A (not returned) | N/A (not returned) | N/A (not returned) | N/A (not returned) |
-| GPU VRAM total and used | N/A (not returned) | N/A | N/A (not returned) | N/A (not returned) | N/A (not returned) | N/A (not returned) | N/A (not returned) |
-| GPU temperature | N/A (not returned) | N/A | N/A (not returned) | N/A (not returned) | N/A (not returned) | PASS (31.00 C) | N/A (not returned) |
-| GPU fan speed | N/A (not returned) | N/A | N/A (not returned) | N/A (not returned) | N/A (not returned) | PASS (1140 RPM) | N/A (not returned) |
-| GPU power | N/A (not returned) | N/A | N/A (not returned) | N/A (not returned) | N/A (not returned) | PASS (23.86 W) | N/A (not returned) |
-| Network/server operation | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED |
-| Application resource overhead | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED (one-shot timing only) | NOT TESTED (one-shot timing only) | NOT TESTED (one-shot timing only) |
+| Functionality | Sekhmet | Milady Olivetti | Nadja | THE Pentium 75 | Celeron-chan | Urumi | Yuriko | Hazuki |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| CPU identification | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| Logical CPU enumeration | PASS (8) | PASS (1) | PASS (2) | PASS (1) | PASS (1) | PASS (4) | PASS (4) | PASS (1) |
+| CPU frequency | PASS | N/A (not reported) | PASS | PASS | PASS | PASS | PASS | PASS |
+| CPU cache information | PASS | N/A (not reported) | PASS | N/A (not reported) | PASS | PASS | PASS | PASS |
+| Overall CPU utilisation | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| Per-logical-CPU utilisation | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| RAM total and available | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| Swap total and free | PASS | PASS | PASS | PASS | PASS | PASS (no configured swap) | PASS | PASS |
+| GPU retriever execution | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| PCI GPU identification | PASS (Intel) | N/A (no PCI display controller found) | PASS (NVIDIA, `10de:0426`) | PASS (Matrox PCI ID `102b:0519`; vendor name Unknown) | PASS (two controllers: NVIDIA `10de:0181`, Intel `8086:7121`) | PASS (NVIDIA, `10de:1187`) | PASS (Intel PCI functions `8086:2e12`, `8086:2e13`) | PASS (Intel PCI functions `8086:2a42`, `8086:2a43`) |
+| GPU driver identification | PASS (`i915`) | N/A | N/A (not reported) | N/A (not reported) | N/A (not reported) | PASS (`nouveau`) | PASS (`i915` on `2e12`; N/A on `2e13`) | PASS (`i915` on `2a42`; N/A on `2a43`) |
+| GPU model name | N/A (not implemented) | N/A | N/A (not returned) | N/A (not returned) | N/A (not returned) | N/A (not returned) | N/A (not returned) | N/A (not returned) |
+| GPU clock frequency | N/A (not implemented) | N/A | N/A (not returned) | N/A (not returned) | N/A (not returned) | N/A (not returned) | N/A (not returned) | N/A (not returned) |
+| GPU utilisation | N/A (not returned) | N/A | N/A (not returned) | N/A (not returned) | N/A (not returned) | N/A (not returned) | N/A (not returned) | N/A (not returned) |
+| GPU VRAM total and used | N/A (not returned) | N/A | N/A (not returned) | N/A (not returned) | N/A (not returned) | N/A (not returned) | N/A (not returned) | N/A (not returned) |
+| GPU temperature | N/A (not returned) | N/A | N/A (not returned) | N/A (not returned) | N/A (not returned) | PASS (31.00 C) | N/A (not returned) | N/A (not returned) |
+| GPU fan speed | N/A (not returned) | N/A | N/A (not returned) | N/A (not returned) | N/A (not returned) | PASS (1140 RPM) | N/A (not returned) | N/A (not returned) |
+| GPU power | N/A (not returned) | N/A | N/A (not returned) | N/A (not returned) | N/A (not returned) | PASS (23.86 W) | N/A (not returned) | N/A (not returned) |
+| Network/server operation | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED |
+| Application resource overhead | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED (one-shot timing only) | NOT TESTED (one-shot timing only) | NOT TESTED (one-shot timing only) | NOT TESTED (one-shot timing only) |
 
 ## Test 001 — Sekhmet
 
@@ -715,6 +718,117 @@ Both device IDs are listed as Intel 4 Series integrated graphics controllers in 
 - Network/server operation, sustained polling, application memory footprint and stress behaviour were not tested.
 
 Yuriko adds an older quad-core x86-64 processor, a headless Arch Linux environment, and integrated graphics exposing multiple PCI functions to the compatibility coverage. This brings the recorded total to seven successful functional hardware compatibility tests, with no failed runs in the log to date.
+
+## Test 008 — Hazuki
+
+**Date:** 2027-01-02  
+**Machine:** Dell Inspiron 1545 (2009, according to the fleet baseline)  
+**CPU:** Intel Celeron 900 (2.20 GHz nominal, one physical core and one logical CPU)  
+**RAM:** 4 GB DDR2-800 (2 × 2 GB, fleet baseline); 3,972,180 KiB Linux-visible  
+**Graphics:** Intel Mobile 4 Series chipset integrated graphics; PCI IDs `8086:2a42` and `8086:2a43`; `i915` bound to `2a42`  
+**OS / kernel:** Ubuntu Server 24.04 LTS; Linux `6.8.0-163-generic`  
+**Architecture / compiler target:** x86-64, confirmed by `uname -a`; precise compiler target and executable ELF format not inspected  
+**Installed compiler:** G++ 13.3.0 (`Ubuntu 13.3.0-6ubuntu2~24.04.2`)  
+**Repository HEAD:** `d7435637c933f0152f01dfa56ca7208a8d90f360`  
+**Build:** Native compilation was proposed; successful local execution is confirmed. The supplied transcript records the installed compiler and repository HEAD, but not the build command, compiler flags, compilation duration, working-tree status, executable linkage, size or hash. The exact source revision used to build the binary is therefore not independently confirmed.  
+**Source changes required:** None reported.
+
+Hazuki is the fleet's single-core C++ test laptop and an established Freia Thiwi reference machine. She was updated and rebooted before this Yanagi run and was accessed over Wi-Fi via SSH. This is the first recorded single-core x86-64 machine in the Yanagi compatibility log. SSH access is not a test of Yanagi's own network/server implementation.
+
+### Raw test output
+
+Command: `time ./bin/yanagi-server`
+
+```text
+=== CPU INFORMATION ===
+
+CPU 0
+Model: Intel(R) Celeron(R) CPU          900  @ 2.20GHz
+Frequency (MHz): 2194.541
+Cache: 1024 KB
+
+=== CPU UTILISATION ===
+Total CPU: 1.02%
+CPU 0: 1.02%
+
+=== RAM INFORMATION ===
+RAM total: 3972180 KiB
+RAM available: 3522656 KiB
+Swap total: 2097148 KiB
+Swap free: 2097148 KiB
+
+=== GPU INFORMATION ===
+
+PCI address: 0000:00:02.1
+Vendor ID: 0x8086
+Device ID: 0x2a43
+Vendor: Intel
+Model: N/A
+Driver: N/A
+Utilisation: N/A
+Clock: N/A
+VRAM total: N/A
+VRAM used: N/A
+Temperature: N/A
+Fan speed: N/A
+Power: N/A
+
+PCI address: 0000:00:02.0
+Vendor ID: 0x8086
+Device ID: 0x2a42
+Vendor: Intel
+Model: N/A
+Driver: i915
+Utilisation: N/A
+Clock: N/A
+VRAM total: N/A
+VRAM used: N/A
+Temperature: N/A
+Fan speed: N/A
+Power: N/A
+
+real	0m1.027s
+user	0m0.001s
+sys	0m0.005s
+```
+
+### Development environment and repository revision
+
+```text
+$ uname -a
+Linux hazuki 6.8.0-163-generic #163-Ubuntu SMP PREEMPT_DYNAMIC Mon Dec  7 15:11:42 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+
+$ g++ --version
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+Copyright (C) 2023 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+$ git rev-parse HEAD
+d7435637c933f0152f01dfa56ca7208a8d90f360
+```
+
+### PCI display controller identification
+
+| PCI address | PCI vendor/device ID | Yanagi vendor | Yanagi driver | Independent identification |
+| --- | --- | --- | --- | --- |
+| `0000:00:02.1` | `8086:2a43` | Intel | N/A | Intel Mobile 4 Series integrated graphics controller, secondary PCI function |
+| `0000:00:02.0` | `8086:2a42` | Intel | `i915` | Intel Mobile 4 Series integrated graphics controller, primary PCI function |
+
+Both IDs are listed as Mobile 4 Series chipset integrated graphics controllers in the [PCI Utilities device database](https://kernel.googlesource.com/pub/scm/utils/pciutils/pciutils/%2B/v3.1.0/pci.ids). As on Yuriko, the two addresses represent functions of a single PCI device, rather than two separate physical GPUs. The PCI names were identified independently; Yanagi returned N/A for both model-name fields. The exact graphics variant and acceleration behaviour were not tested.
+
+### Outcome
+
+**PASS — all four retrievers executed successfully on a physical single-core x86-64 Celeron 900 system, returning expected core information or graceful unavailable results.**
+
+- The single logical CPU was identified correctly. The measured frequency was 2194.541 MHz and the reported cache was 1024 KB. Both total and per-CPU utilisation were 1.02%, consistent with the single-CPU configuration. This is a system-wide utilisation snapshot, not a measurement of isolated Yanagi resource use.
+- RAM retrieval reported approximately 3.79 GiB total and 3.36 GiB available (88.68%). Approximately 2.00 GiB of swap was configured and none was in use at the time of the snapshot.
+- Both Intel graphics PCI functions were detected with their addresses, vendor names and device IDs. The primary function reported `i915`; the secondary function reported N/A. All detailed GPU telemetry fields remained unavailable and were correctly displayed as N/A.
+- The timed execution took 1.027 seconds wall-clock, with 0.001 seconds reported user CPU time and 0.005 seconds reported system CPU time (0.006 seconds combined). The deliberate one-second CPU sampling interval accounts for most elapsed time. This is a single execution, not a statistically meaningful comparison or a sustained overhead benchmark.
+- The kernel, installed compiler version and repository HEAD are now explicitly recorded for reproducibility. The build provenance and executable hash remain unverified.
+- No Yanagi network/server operation, sustained polling, memory-footprint measurement or stress test was performed.
+
+Hazuki adds a single-core x86-64 reference, Ubuntu Server on Intel integrated graphics, and a recorded source checkout revision to compatibility coverage. This brings the cumulative total to eight successful physical-hardware functional tests, with no failed runs in the log to date.
 
 ## Adding future tests
 
